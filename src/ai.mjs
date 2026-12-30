@@ -18,7 +18,7 @@ async function fetchWithRetry(url, options) {
   let lastError;
   for (let attempt = 0; attempt < 5; attempt++) {
     try {
-      const response = await fetchWithRetry(url, options);
+      const response = await fetch(url, options);
       if ((response.status === 429 || response.status === 503) && attempt < 4) {
         await response.text().catch(() => '');
         await sleep([5000, 15000, 30000, 60000][attempt]);
