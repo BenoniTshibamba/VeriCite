@@ -12,6 +12,28 @@ function providerError(status, detail) {
   return err;
 }
 
+
+const sleep = (ms) => new Promise(r => setTimeout(r, ms));
+async function fetchWithRetry(url, options) {
+  let lastError;
+  for (let attempt = 0; attempt < 5; attempt++) {
+    try {
+      const response = await fetchWithRetry(url, options);
+      if ((response.status === 429 || response.status === 503) && attempt < 4) {
+        await response.text().catch(() => '');
+        await sleep([5000, 15000, 30000, 60000][attempt]);
+        continue;
+      }
+      return response;
+    } catch (error) {
+      lastError = error;
+      if (attempt < 4) { await sleep([5000, 15000, 30000, 60000][attempt]); continue; }
+      throw error;
+    }
+  }
+  throw lastError;
+}
+
 export function aiStatus() {
   return { configured: Boolean(config.geminiKey), provider: config.geminiKey ? 'Google Gemini' : 'Not configured', model: config.chatModel, semanticRetrieval: Boolean(config.geminiKey), verification: { enabled: Boolean(config.geminiKey), provider: 'Google Gemini', model: config.verifyModel, mode: 'claim-level', version: 'claim-check-v1' } };
 }
@@ -22,7 +44,7 @@ export async function embedText(text, taskType = 'RETRIEVAL_DOCUMENT') {
   const url = `${apiBase}/models/${encodeURIComponent(model)}:embedContent?key=${encodeURIComponent(config.geminiKey)}`;
   let response;
   try {
-    response = await fetch(url, {
+    response = await fetchWithRetry(url, {
       method: 'POST', signal: AbortSignal.timeout(20000), headers: { 'content-type': 'application/json' },
       body: JSON.stringify({ model: `models/${model}`, content: { parts: [{ text: String(text).slice(0, 30000) }] }, taskType }),
     });
@@ -55,7 +77,7 @@ export async function* streamAnswer({ question, chunks, history = [] }) {
   const url = `${apiBase}/models/${encodeURIComponent(model)}:streamGenerateContent?alt=sse&key=${encodeURIComponent(config.geminiKey)}`;
   let response;
   try {
-    response = await fetch(url, {
+    response = await fetchWithRetry(url, {
       method: 'POST', signal: AbortSignal.timeout(120000), headers: { 'content-type': 'application/json' },
       body: JSON.stringify({ systemInstruction: { parts: [{ text: systemInstruction }] }, contents, generationConfig: { temperature: 0.2, maxOutputTokens: 1200 } }),
     });
@@ -116,7 +138,7 @@ export async function verifyClaims({ claims = [], chunks = [] } = {}) {
   const url = apiBase + '/models/' + encodeURIComponent(model) + ':generateContent?key=' + encodeURIComponent(config.geminiKey);
   let response;
   try {
-    response = await fetch(url, {
+    response = await fetchWithRetry(url, {
       method: 'POST', signal: AbortSignal.timeout(60000), headers: { 'content-type': 'application/json' },
       body: JSON.stringify({
         systemInstruction: { parts: [{ text: systemInstruction }] },

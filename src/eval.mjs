@@ -88,7 +88,11 @@ export async function runEvaluation({ datasetName = 'Evaluation set', datasetVer
   const startedAt = new Date().toISOString();
   try {
     const workspaceId = await indexDocuments(db, documents, embed);
+    const delayMs = Number(process.env.EVAL_DELAY_MS ?? 3000);
+    let firstCase = true;
     for (const testCase of cases) {
+      if (!firstCase && delayMs > 0) await new Promise(r => setTimeout(r, delayMs));
+      firstCase = false;
       const chunks = await retrieveChunks(db, workspaceId, testCase.question, { embed, limit: 5 });
       let outcome = null;
       let error = null;
