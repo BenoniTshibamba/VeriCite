@@ -1,14 +1,18 @@
 {
   "name": "vericite",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
-  "description": "VeriCite — a source-grounded AI research workspace for teams.",
-  "engines": { "node": ">=22.5.0" },
+  "description": "VeriCite — a source-grounded AI research workspace that verifies every cited claim before display.",
+  "engines": {
+    "node": ">=22.5.0"
+  },
   "scripts": {
     "start": "node --no-warnings server.mjs",
     "dev": "node --watch --no-warnings server.mjs",
     "test": "node --test --no-warnings test/*.test.mjs",
-    "smoke": "node --no-warnings scripts/smoke.mjs"
+    "smoke": "node --no-warnings scripts/smoke.mjs",
+    "eval": "node --no-warnings scripts/eval.mjs",
+    "test:eval": "node --test --no-warnings test/eval.test.mjs"
   }
 }

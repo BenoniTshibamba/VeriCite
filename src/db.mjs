@@ -55,7 +55,7 @@ export function migrate(db) {
     CREATE TABLE IF NOT EXISTS messages (
       id INTEGER PRIMARY KEY, thread_id INTEGER NOT NULL REFERENCES threads(id) ON DELETE CASCADE,
       role TEXT NOT NULL CHECK(role IN ('user','assistant')), content TEXT NOT NULL,
-      sources_json TEXT, created_at INTEGER NOT NULL
+      sources_json TEXT, verification_json TEXT, created_at INTEGER NOT NULL
     );
     CREATE INDEX IF NOT EXISTS idx_messages_thread ON messages(thread_id, created_at);
     CREATE TABLE IF NOT EXISTS api_keys (
@@ -71,6 +71,7 @@ export function migrate(db) {
     );
     CREATE INDEX IF NOT EXISTS idx_usage_workspace_time ON usage_events(workspace_id, created_at);
   `);
+  ensureMessageVerificationColumn(db);
 }
 
 export function transaction(db, fn) {
@@ -88,4 +89,11 @@ export function fromBlob(blob) {
   const bytes = Uint8Array.from(blob);
   if (bytes.byteLength % 4 !== 0) return null;
   return new Float32Array(bytes.buffer, bytes.byteOffset, bytes.byteLength / 4);
+}
+
+
+// Additive migration for databases created before verification metadata existed.
+export function ensureMessageVerificationColumn(db) {
+  const columns = db.prepare('PRAGMA table_info(messages)').all();
+  if (!columns.some(c => c.name === 'verification_json')) db.exec('ALTER TABLE messages ADD COLUMN verification_json TEXT');
 }

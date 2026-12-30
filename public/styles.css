@@ -29,3 +29,19 @@
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 
 .recent-nav{margin-top:26px}.recent-threads{display:grid;gap:2px}.thread-link{border:0;background:transparent;color:#8fa59c;text-align:left;font-size:10.5px;line-height:1.45;padding:7px 11px;border-radius:7px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}.thread-link:hover{color:#fff;background:rgba(255,255,255,.055)}.recent-empty{font-size:10px;color:#6f877d;padding:4px 11px}.answer-content pre{background:var(--ink);color:#dbe8d5;border-radius:9px;padding:12px;overflow:auto;font-size:11px;line-height:1.65;white-space:pre-wrap}.answer-content pre code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+
+/* ---------- claim-level citation verification ---------- */
+.citation.is-verified{background:#dff3d8;color:#1f5b44;box-shadow:inset 0 0 0 1px rgba(47,138,101,.24)}
+.verification-bar{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-top:12px;padding:8px 10px;border:1px solid #cfe2d3;background:#f1f8f0;border-radius:9px;font-size:10.5px;line-height:1.5;color:#456457}
+.verification-bar strong{font-weight:800;color:#1e5a41}
+.verification-dot{width:7px;height:7px;border-radius:50%;background:#2b8b65;flex:0 0 auto}
+.verification-bar.is-partial{border-color:#ead9ae;background:#fff8e8;color:#79633b}
+.verification-bar.is-partial strong{color:#765410}
+.verification-bar.is-partial .verification-dot{background:#d79a25}
+.verification-bar.is-refused{border-color:#efd0c7;background:#fff4ef;color:#835247}
+.verification-bar.is-refused strong{color:#8a3d2d}
+.verification-bar.is-refused .verification-dot{background:#d2644f}
+.source-card.is-verified{border-color:#b5d6bd;background:linear-gradient(145deg,#fbfdf9,#f3f9f0)}
+.source-verified{margin-left:auto;display:inline-flex;align-items:center;gap:3px;font-size:7.5px;font-weight:850;letter-spacing:.06em;text-transform:uppercase;color:#1f684d;background:#def0e1;border-radius:99px;padding:3px 6px}
+.source-verified svg{width:9px;height:9px;fill:none;stroke:currentColor;stroke-width:2.4}
+.source-quote{border-left:2px solid #7ab995;padding:3px 0 3px 8px;background:#f0f7ec;border-radius:0 6px 6px 0;color:#214c3d;font-style:italic}

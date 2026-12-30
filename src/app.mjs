@@ -6,13 +6,14 @@ import { hashPassword, verifyPassword, randomToken, sha256, normalizeEmail, vali
 import { transaction, toBlob } from './db.mjs';
 import { normalizeText, chunkText, fetchUrlText } from './ingest.mjs';
 import { retrieveChunks } from './retrieval.mjs';
+import { runVerifiedAnswer } from './pipeline.mjs';
 
 const SESSION_COOKIE = 'vc_session';
 const SESSION_TTL = 30 * 24 * 60 * 60 * 1000;
 const MIME = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8', '.json': 'application/json; charset=utf-8', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.ttf': 'font/ttf', '.woff2': 'font/woff2', '.ico': 'image/x-icon' };
 const fail = (status, code, message) => Object.assign(new Error(message), { status, code });
 
-export function createApp({ db, embed = null, generateStream = null, aiStatus = () => ({ configured: Boolean(generateStream), provider: generateStream ? 'Configured' : 'Not configured' }), publicDir = config.publicDir }) {
+export function createApp({ db, embed = null, generateStream = null, verifyClaims = null, aiStatus = () => ({ configured: Boolean(generateStream), provider: generateStream ? 'Configured' : 'Not configured' }), publicDir = config.publicDir }) {
   const dummyHash = hashPassword('invalid-password-placeholder');
   const loginWindow = new Map();
   const now = () => Date.now();
@@ -70,7 +71,7 @@ export function createApp({ db, embed = null, generateStream = null, aiStatus = 
   function getThread(workspaceId, threadId) {
     const thread = db.prepare('SELECT id, title, created_at AS createdAt, updated_at AS updatedAt FROM threads WHERE id = ? AND workspace_id = ?').get(threadId, workspaceId);
     if (!thread) throw fail(404, 'THREAD_NOT_FOUND', 'Research thread not found.');
-    const messages = db.prepare('SELECT id, role, content, sources_json AS sourcesJson, created_at AS createdAt FROM messages WHERE thread_id = ? ORDER BY id ASC').all(threadId).map(m => ({ id: m.id, role: m.role, content: m.content, sources: m.sourcesJson ? JSON.parse(m.sourcesJson) : [], createdAt: m.createdAt }));
+    const messages = db.prepare('SELECT id, role, content, sources_json AS sourcesJson, verification_json AS verificationJson, created_at AS createdAt FROM messages WHERE thread_id = ? ORDER BY id ASC').all(threadId).map(m => ({ id: m.id, role: m.role, content: m.content, sources: m.sourcesJson ? JSON.parse(m.sourcesJson) : [], createdAt: m.createdAt, verification: m.verificationJson ? JSON.parse(m.verificationJson) : null }));
     return { ...thread, messages };
   }
 
@@ -97,7 +98,7 @@ export function createApp({ db, embed = null, generateStream = null, aiStatus = 
   }
 
   function publicSources(chunks) { return chunks.map(c => ({ number: c.number, documentId: c.documentId, passage: c.ordinal + 1, title: c.title, sourceType: c.sourceType, sourceUrl: c.sourceUrl, excerpt: c.excerpt, score: c.score })); }
-  function safeStreamError(error) { if (error.code === 'AI_NOT_CONFIGURED' || error.code === 'AI_PROVIDER_ERROR' || error.code === 'PLAN_LIMIT') return error.message; return 'The answer could not be completed. Please try again.'; }
+  function safeStreamError(error) { if (error.code === 'AI_NOT_CONFIGURED' || error.code === 'AI_PROVIDER_ERROR' || error.code === 'VERIFIER_ERROR' || error.code === 'VERIFIER_UNAVAILABLE' || error.code === 'PLAN_LIMIT') return error.message; return 'The answer could not be completed. Please try again.'; }
 
   async function prepareResearch(auth, questionInput, threadIdInput) {
     const question = String(questionInput || '').trim(); if (question.length < 3) throw fail(400, 'INVALID_QUESTION', 'Ask a question with at least 3 characters.'); if (question.length > 2000) throw fail(400, 'QUESTION_TOO_LONG', 'Questions are limited to 2,000 characters.');
@@ -114,17 +115,22 @@ export function createApp({ db, embed = null, generateStream = null, aiStatus = 
     return { question, thread, createdThread, history, chunks, userMessageId, usageId };
   }
   function rollbackResearch(ctx) { try { db.prepare('DELETE FROM usage_events WHERE id = ?').run(ctx.usageId); db.prepare('DELETE FROM messages WHERE id = ?').run(ctx.userMessageId); if (ctx.createdThread) db.prepare('DELETE FROM threads WHERE id = ?').run(ctx.thread.id); } catch (error) { console.error('[vericite] rollback', error.message); } }
-  function finishResearch(auth, ctx, answer) {
+  function publicVerification(v) {
+    if (!v) return null;
+    return { ...v, citations: (v.citations || []).map(c => c.verdict === 'supported' ? c : { claimId: c.claimId, number: c.number, title: c.title, verdict: c.verdict, evidenceQuote: '', reason: c.reason }), removed: (v.removed || []).map(r => ({ claimId: r.claimId, reason: r.reason })) };
+  }
+  function finishResearch(auth, ctx, answer, verification = null) {
+    const safeVerification = publicVerification(verification);
     const sources = publicSources(ctx.chunks); const ts = now();
-    const messageId = Number(db.prepare("INSERT INTO messages(thread_id, role, content, sources_json, created_at) VALUES (?, 'assistant', ?, ?, ?)").run(ctx.thread.id, answer, JSON.stringify(sources), ts).lastInsertRowid);
+    const messageId = Number(db.prepare("INSERT INTO messages(thread_id, role, content, sources_json, verification_json, created_at) VALUES (?, 'assistant', ?, ?, ?, ?)").run(ctx.thread.id, answer, JSON.stringify(sources), safeVerification ? JSON.stringify(safeVerification) : null, ts).lastInsertRowid);
     db.prepare('UPDATE threads SET updated_at = ? WHERE id = ?').run(ts, ctx.thread.id);
-    return { answer, threadId: ctx.thread.id, messageId, sources, usage: usageSnapshot(auth.workspace.id) };
+    return { answer, threadId: ctx.thread.id, messageId, sources, verification: safeVerification, usage: usageSnapshot(auth.workspace.id) };
   }
 
   async function handle(req, res) {
     baseHeaders(res);
     const url = new URL(req.url, 'http://localhost'); const pathname = url.pathname; const method = req.method || 'GET';
-    if (pathname === '/api/health' && method === 'GET') return sendJson(res, 200, { ok: true, service: 'vericite', version: '0.1.0', ai: aiStatus(), time: new Date().toISOString() });
+    if (pathname === '/api/health' && method === 'GET') return sendJson(res, 200, { ok: true, service: 'vericite', version: '0.2.0', ai: aiStatus(), time: new Date().toISOString() });
 
     if (pathname === '/api/auth/register' && method === 'POST') {
       checkLoginRate(req); const body = await readJson(req, 20000); const name = cleanText(body.name, 80); const email = normalizeEmail(body.email); const password = String(body.password || '');
@@ -143,9 +149,11 @@ export function createApp({ db, embed = null, generateStream = null, aiStatus = 
     if (pathname === '/api/v1/research' && method === 'POST') {
       const auth = apiKeyAuth(req); if (!auth) throw fail(401, 'INVALID_API_KEY', 'Missing or invalid API key. Send Authorization: Bearer vc_live_…');
       const body = await readJson(req, 100_000); const ctx = await prepareResearch(auth, body.question, body.threadId);
-      let answer = '';
-      try { for await (const delta of generateStream({ question: ctx.question, chunks: ctx.chunks, history: ctx.history })) answer += delta; if (!answer.trim()) throw fail(502, 'AI_EMPTY_RESPONSE', 'The AI provider returned an empty response.'); const out = finishResearch(auth, ctx, answer.trim()); return sendJson(res, 200, { answer: out.answer, sources: out.sources, threadId: out.threadId, messageId: out.messageId, usage: out.usage }); }
-      catch (error) { rollbackResearch(ctx); throw error; }
+      try {
+        const verified = await runVerifiedAnswer({ question: ctx.question, chunks: ctx.chunks, history: ctx.history, generateStream, verifyClaims });
+        const out = finishResearch(auth, ctx, verified.answer, verified.verification);
+        return sendJson(res, 200, { answer: out.answer, sources: out.sources, verification: out.verification, threadId: out.threadId, messageId: out.messageId, usage: out.usage });
+      }      catch (error) { rollbackResearch(ctx); throw error; }
     }
 
     if (pathname.startsWith('/api/')) {
@@ -179,11 +187,12 @@ export function createApp({ db, embed = null, generateStream = null, aiStatus = 
         const body = await readJson(req, 100_000); const ctx = await prepareResearch(auth, body.question, body.threadId);
         res.writeHead(200, { 'Content-Type': 'text/event-stream; charset=utf-8', 'Cache-Control': 'no-cache, no-transform', Connection: 'keep-alive', 'X-Accel-Buffering': 'no' }); res.flushHeaders?.();
         const event = (name, data) => { if (!res.writableEnded) res.write(`event: ${name}\ndata: ${JSON.stringify(data)}\n\n`); };
-        event('meta', { threadId: ctx.thread.id, userMessageId: ctx.userMessageId }); let answer = '';
+        event('meta', { threadId: ctx.thread.id, userMessageId: ctx.userMessageId });
         try {
-          for await (const delta of generateStream({ question: ctx.question, chunks: ctx.chunks, history: ctx.history })) { if (typeof delta !== 'string') continue; answer += delta; event('delta', { text: delta }); }
-          if (!answer.trim()) throw fail(502, 'AI_EMPTY_RESPONSE', 'The AI provider returned an empty response.');
-          const out = finishResearch(auth, ctx, answer.trim()); event('done', { threadId: out.threadId, messageId: out.messageId, sources: out.sources, usage: out.usage }); res.end(); return;
+          const verified = await runVerifiedAnswer({ question: ctx.question, chunks: ctx.chunks, history: ctx.history, generateStream, verifyClaims, onStage: (stage) => event('verifying', stage) });
+          const out = finishResearch(auth, ctx, verified.answer, verified.verification);
+          event('delta', { text: out.answer });
+          event('done', { threadId: out.threadId, messageId: out.messageId, sources: out.sources, verification: out.verification, usage: out.usage }); res.end(); return;
         } catch (error) { rollbackResearch(ctx); event('error', { message: safeStreamError(error) }); res.end(); return; }
       }
       throw fail(404, 'NOT_FOUND', 'API route not found.');

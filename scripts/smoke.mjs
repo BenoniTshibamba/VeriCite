@@ -2,10 +2,10 @@ import assert from 'node:assert/strict';
 import { once } from 'node:events';
 import { openDatabase } from '../src/db.mjs';
 import { createApp } from '../src/app.mjs';
-import { embedText, streamAnswer, aiStatus } from '../src/ai.mjs';
+import { embedText, streamAnswer, verifyClaims, aiStatus } from '../src/ai.mjs';
 
 const db = openDatabase(':memory:');
-const server = createApp({ db, embed: embedText, generateStream: streamAnswer, aiStatus });
+const server = createApp({ db, embed: embedText, generateStream: streamAnswer, verifyClaims, aiStatus });
 server.listen(0, '127.0.0.1');
 await once(server, 'listening');
 const base = `http://127.0.0.1:${server.address().port}`;

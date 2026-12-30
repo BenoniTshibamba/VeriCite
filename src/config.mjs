@@ -26,6 +26,7 @@ export const config = {
   geminiKey: process.env.GEMINI_API_KEY || '',
   chatModel: process.env.GEMINI_CHAT_MODEL || 'gemini-2.5-flash',
   embedModel: process.env.GEMINI_EMBED_MODEL || 'gemini-embedding-001',
+  verifyModel: process.env.GEMINI_VERIFY_MODEL || process.env.GEMINI_CHAT_MODEL || 'gemini-2.5-flash',
 };
 export const PLANS = Object.freeze({
   free: Object.freeze({ id: 'free', name: 'Free', priceMonthly: 0, questionsPerMonth: 30, maxDocuments: 20, maxDocumentBytes: 1_500_000, maxApiKeys: 2 }),

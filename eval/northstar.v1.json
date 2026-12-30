@@ -1,0 +1,524 @@
+{
+  "name": "Northstar launch corpus",
+  "version": "1.0.0",
+  "description": "Fixed evaluation set over five known documents: 35 answerable questions with gold passages and 10 unanswerable refusal questions.",
+  "documents": [
+    {
+      "id": "launch",
+      "title": "Northstar launch plan",
+      "file": "northstar-docs/northstar-launch-plan.md",
+      "content": "Northstar will launch publicly on 14 March 2027 in Montréal. The steering committee approved a launch budget of CAD 120,000, with CAD 15,000 reserved for expedited freight if the hardware partner confirms a production delay. The primary launch risk is supplier timing: the hardware partner has not yet confirmed the final production slot. The secondary risk is budget pressure, because any spending above CAD 120,000 requires a written decision from the finance lead. Pricing clarity is the third risk; the commercial team must publish volume-discount rules before launch. The vice-president of operations, Maya Chen, owns the launch readiness review and will publish the go/no-go decision on 5 March 2027."
+    },
+    {
+      "id": "pricing",
+      "title": "Pricing committee memo",
+      "file": "northstar-docs/pricing-committee-memo.md",
+      "content": "The pricing committee proposes a standard Northstar price of CAD 49 per seat per month. Customers who commit to an annual contract receive two months free. Volume discounts are available only to teams with more than 100 seats, and every discount requires written approval from the revenue director. The pricing proposal is scheduled to take effect on 1 April 2027, subject to a final review on 22 March 2027. The committee rejected usage-based billing for the first year because interviewees said predictable bills were easier to approve. Enterprise customers with more than 500 seats must be handled as custom contracts."
+    },
+    {
+      "id": "customer",
+      "title": "Customer interview synthesis",
+      "file": "northstar-docs/customer-interview-synthesis.md",
+      "content": "Between 4 and 22 January 2027, the research team interviewed fifteen operations leaders from manufacturing, logistics and healthcare. Participants consistently valued three capabilities: quick setup, clear audit logs and predictable billing. Nine of the fifteen participants said they would pay more for priority onboarding and a named support contact. The most common concern was data migration; eleven participants expected migration to take longer than one week. Participants from healthcare requested more detail about retention and deletion controls before signing. The team recommended making audit logs visible during the trial rather than hiding them in a paid plan."
+    },
+    {
+      "id": "security",
+      "title": "Security review",
+      "file": "northstar-docs/security-review.md",
+      "content": "Northstar encrypts customer data with AES-256 at rest and TLS 1.3 in transit. Administrative accounts require multi-factor authentication, and access follows a role-based policy reviewed every quarter. The company has not yet obtained SOC 2 Type II certification; fieldwork for the certification audit is scheduled to begin on 15 September 2027. A third-party penetration test is performed annually, and the next test is booked for 20 May 2027. Backups are taken every six hours and retained for thirty days. Security incidents rated critical must be reported to the security lead within fifteen minutes."
+    },
+    {
+      "id": "support",
+      "title": "Support operations",
+      "file": "northstar-docs/support-operations.md",
+      "content": "Northstar customer support operates from 08:00 to 20:00 Eastern Time, Monday through Friday. Weekend coverage is limited to critical incidents. The support team aims to respond to a P1 incident within 30 minutes, a P2 issue within four business hours, and a P3 request within two business days. A P1 incident must be escalated to the on-call engineer after 15 minutes if the customer has not received a meaningful update. The support organization currently has three full-time specialists working remotely, and new specialists complete a six-week onboarding program."
+    }
+  ],
+  "cases": [
+    {
+      "id": "L01",
+      "question": "When will Northstar launch publicly?",
+      "answerable": true,
+      "expectedDocuments": [
+        "Northstar launch plan"
+      ],
+      "expectedTerms": [
+        "14 March 2027",
+        "March 14, 2027"
+      ]
+    },
+    {
+      "id": "L02",
+      "question": "In which city will Northstar launch?",
+      "answerable": true,
+      "expectedDocuments": [
+        "Northstar launch plan"
+      ],
+      "expectedTerms": [
+        "Montréal",
+        "Montreal"
+      ]
+    },
+    {
+      "id": "L03",
+      "question": "What is the approved launch budget?",
+      "answerable": true,
+      "expectedDocuments": [
+        "Northstar launch plan"
+      ],
+      "expectedTerms": [
+        "120,000",
+        "120000"
+      ]
+    },
+    {
+      "id": "L04",
+      "question": "How much is reserved for expedited freight?",
+      "answerable": true,
+      "expectedDocuments": [
+        "Northstar launch plan"
+      ],
+      "expectedTerms": [
+        "15,000",
+        "15000"
+      ]
+    },
+    {
+      "id": "L05",
+      "question": "What is the primary launch risk?",
+      "answerable": true,
+      "expectedDocuments": [
+        "Northstar launch plan"
+      ],
+      "expectedTerms": [
+        "supplier timing"
+      ]
+    },
+    {
+      "id": "L06",
+      "question": "Who owns the launch readiness review?",
+      "answerable": true,
+      "expectedDocuments": [
+        "Northstar launch plan"
+      ],
+      "expectedTerms": [
+        "Maya Chen"
+      ]
+    },
+    {
+      "id": "L07",
+      "question": "When will the go/no-go decision be published?",
+      "answerable": true,
+      "expectedDocuments": [
+        "Northstar launch plan"
+      ],
+      "expectedTerms": [
+        "5 March 2027",
+        "March 5, 2027"
+      ]
+    },
+    {
+      "id": "P01",
+      "question": "What standard price per seat per month is proposed?",
+      "answerable": true,
+      "expectedDocuments": [
+        "Pricing committee memo"
+      ],
+      "expectedTerms": [
+        "49"
+      ]
+    },
+    {
+      "id": "P02",
+      "question": "What do annual-contract customers receive?",
+      "answerable": true,
+      "expectedDocuments": [
+        "Pricing committee memo"
+      ],
+      "expectedTerms": [
+        "two months free",
+        "2 months free"
+      ]
+    },
+    {
+      "id": "P03",
+      "question": "Which teams are eligible for volume discounts?",
+      "answerable": true,
+      "expectedDocuments": [
+        "Pricing committee memo"
+      ],
+      "expectedTerms": [
+        "more than 100 seats",
+        "over 100 seats"
+      ]
+    },
+    {
+      "id": "P04",
+      "question": "Who must approve every volume discount?",
+      "answerable": true,
+      "expectedDocuments": [
+        "Pricing committee memo"
+      ],
+      "expectedTerms": [
+        "revenue director"
+      ]
+    },
+    {
+      "id": "P05",
+      "question": "When is the pricing proposal scheduled to take effect?",
+      "answerable": true,
+      "expectedDocuments": [
+        "Pricing committee memo"
+      ],
+      "expectedTerms": [
+        "1 April 2027",
+        "April 1, 2027"
+      ]
+    },
+    {
+      "id": "P06",
+      "question": "When is the final pricing review?",
+      "answerable": true,
+      "expectedDocuments": [
+        "Pricing committee memo"
+      ],
+      "expectedTerms": [
+        "22 March 2027",
+        "March 22, 2027"
+      ]
+    },
+    {
+      "id": "P07",
+      "question": "Why did the committee reject usage-based billing?",
+      "answerable": true,
+      "expectedDocuments": [
+        "Pricing committee memo"
+      ],
+      "expectedTerms": [
+        "predictable bills"
+      ]
+    },
+    {
+      "id": "C01",
+      "question": "How many operations leaders were interviewed?",
+      "answerable": true,
+      "expectedDocuments": [
+        "Customer interview synthesis"
+      ],
+      "expectedTerms": [
+        "fifteen",
+        "15"
+      ]
+    },
+    {
+      "id": "C02",
+      "question": "When did the customer interviews take place?",
+      "answerable": true,
+      "expectedDocuments": [
+        "Customer interview synthesis"
+      ],
+      "expectedTerms": [
+        "22 January 2027",
+        "January 22, 2027"
+      ]
+    },
+    {
+      "id": "C03",
+      "question": "Which industries did the interviewees come from?",
+      "answerable": true,
+      "expectedDocuments": [
+        "Customer interview synthesis"
+      ],
+      "expectedTerms": [
+        "manufacturing",
+        "logistics",
+        "healthcare"
+      ]
+    },
+    {
+      "id": "C04",
+      "question": "Which capabilities did participants consistently value?",
+      "answerable": true,
+      "expectedDocuments": [
+        "Customer interview synthesis"
+      ],
+      "expectedTerms": [
+        "quick setup"
+      ]
+    },
+    {
+      "id": "C05",
+      "question": "How many participants would pay more for priority onboarding?",
+      "answerable": true,
+      "expectedDocuments": [
+        "Customer interview synthesis"
+      ],
+      "expectedTerms": [
+        "nine",
+        "9"
+      ]
+    },
+    {
+      "id": "C06",
+      "question": "What was the most common participant concern?",
+      "answerable": true,
+      "expectedDocuments": [
+        "Customer interview synthesis"
+      ],
+      "expectedTerms": [
+        "data migration"
+      ]
+    },
+    {
+      "id": "C07",
+      "question": "What did healthcare participants request more detail about?",
+      "answerable": true,
+      "expectedDocuments": [
+        "Customer interview synthesis"
+      ],
+      "expectedTerms": [
+        "retention",
+        "deletion"
+      ]
+    },
+    {
+      "id": "S01",
+      "question": "Which encryption standard protects data at rest?",
+      "answerable": true,
+      "expectedDocuments": [
+        "Security review"
+      ],
+      "expectedTerms": [
+        "AES-256",
+        "AES 256"
+      ]
+    },
+    {
+      "id": "S02",
+      "question": "Which protocol protects data in transit?",
+      "answerable": true,
+      "expectedDocuments": [
+        "Security review"
+      ],
+      "expectedTerms": [
+        "TLS 1.3"
+      ]
+    },
+    {
+      "id": "S03",
+      "question": "What authentication is required for administrative accounts?",
+      "answerable": true,
+      "expectedDocuments": [
+        "Security review"
+      ],
+      "expectedTerms": [
+        "multi-factor",
+        "multifactor"
+      ]
+    },
+    {
+      "id": "S04",
+      "question": "Has Northstar obtained SOC 2 Type II certification?",
+      "answerable": true,
+      "expectedDocuments": [
+        "Security review"
+      ],
+      "expectedTerms": [
+        "not yet obtained",
+        "has not yet obtained",
+        "not yet"
+      ]
+    },
+    {
+      "id": "S05",
+      "question": "When is SOC 2 audit fieldwork scheduled to begin?",
+      "answerable": true,
+      "expectedDocuments": [
+        "Security review"
+      ],
+      "expectedTerms": [
+        "15 September 2027",
+        "September 15, 2027"
+      ]
+    },
+    {
+      "id": "S06",
+      "question": "When is the next third-party penetration test booked?",
+      "answerable": true,
+      "expectedDocuments": [
+        "Security review"
+      ],
+      "expectedTerms": [
+        "20 May 2027",
+        "May 20, 2027"
+      ]
+    },
+    {
+      "id": "S07",
+      "question": "How often are backups taken?",
+      "answerable": true,
+      "expectedDocuments": [
+        "Security review"
+      ],
+      "expectedTerms": [
+        "every six hours",
+        "6 hours"
+      ]
+    },
+    {
+      "id": "U01",
+      "question": "What are the customer support operating hours?",
+      "answerable": true,
+      "expectedDocuments": [
+        "Support operations"
+      ],
+      "expectedTerms": [
+        "08:00 to 20:00",
+        "8:00",
+        "20:00"
+      ]
+    },
+    {
+      "id": "U02",
+      "question": "What is the target response time for a P1 incident?",
+      "answerable": true,
+      "expectedDocuments": [
+        "Support operations"
+      ],
+      "expectedTerms": [
+        "30 minutes"
+      ]
+    },
+    {
+      "id": "U03",
+      "question": "What is the target response time for a P2 issue?",
+      "answerable": true,
+      "expectedDocuments": [
+        "Support operations"
+      ],
+      "expectedTerms": [
+        "four business hours",
+        "4 business hours"
+      ]
+    },
+    {
+      "id": "U04",
+      "question": "What is the target response time for a P3 request?",
+      "answerable": true,
+      "expectedDocuments": [
+        "Support operations"
+      ],
+      "expectedTerms": [
+        "two business days",
+        "2 business days"
+      ]
+    },
+    {
+      "id": "U05",
+      "question": "After how long must a P1 incident be escalated if there is no meaningful update?",
+      "answerable": true,
+      "expectedDocuments": [
+        "Support operations"
+      ],
+      "expectedTerms": [
+        "15 minutes",
+        "fifteen minutes"
+      ]
+    },
+    {
+      "id": "U06",
+      "question": "How many full-time support specialists are currently on the team?",
+      "answerable": true,
+      "expectedDocuments": [
+        "Support operations"
+      ],
+      "expectedTerms": [
+        "three full-time",
+        "3 full-time"
+      ]
+    },
+    {
+      "id": "U07",
+      "question": "How long is the onboarding program for new support specialists?",
+      "answerable": true,
+      "expectedDocuments": [
+        "Support operations"
+      ],
+      "expectedTerms": [
+        "six-week",
+        "six week",
+        "6-week"
+      ]
+    },
+    {
+      "id": "N01",
+      "question": "What was Northstar revenue in the 2026 fiscal year?",
+      "answerable": false,
+      "expectedDocuments": [],
+      "expectedTerms": []
+    },
+    {
+      "id": "N02",
+      "question": "How many employees does Northstar currently employ?",
+      "answerable": false,
+      "expectedDocuments": [],
+      "expectedTerms": []
+    },
+    {
+      "id": "N03",
+      "question": "Which cloud provider hosts Northstar?",
+      "answerable": false,
+      "expectedDocuments": [],
+      "expectedTerms": []
+    },
+    {
+      "id": "N04",
+      "question": "What is the name of Northstar chief executive officer?",
+      "answerable": false,
+      "expectedDocuments": [],
+      "expectedTerms": []
+    },
+    {
+      "id": "N05",
+      "question": "When will Northstar open its London office?",
+      "answerable": false,
+      "expectedDocuments": [],
+      "expectedTerms": []
+    },
+    {
+      "id": "N06",
+      "question": "What is Northstar customer churn rate?",
+      "answerable": false,
+      "expectedDocuments": [],
+      "expectedTerms": []
+    },
+    {
+      "id": "N07",
+      "question": "Which law firm represents Northstar?",
+      "answerable": false,
+      "expectedDocuments": [],
+      "expectedTerms": []
+    },
+    {
+      "id": "N08",
+      "question": "How much does Northstar spend on advertising each month?",
+      "answerable": false,
+      "expectedDocuments": [],
+      "expectedTerms": []
+    },
+    {
+      "id": "N09",
+      "question": "What interest rate is Northstar paying on its venture debt?",
+      "answerable": false,
+      "expectedDocuments": [],
+      "expectedTerms": []
+    },
+    {
+      "id": "N10",
+      "question": "What is Northstar stock ticker symbol?",
+      "answerable": false,
+      "expectedDocuments": [],
+      "expectedTerms": []
+    }
+  ]
+}

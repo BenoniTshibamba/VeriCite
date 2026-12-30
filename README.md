@@ -2,7 +2,7 @@
 
 **Answers your sources can defend.**
 
-VeriCite is a real, runnable full-stack GenAI SaaS workspace: teams upload the documents they trust, ask questions in plain language, and receive streamed answers whose claims are tied to numbered evidence from their own library. This is not a landing-page mock. Accounts, sessions, documents, vector chunks, research threads, citations, usage metering and API keys are persisted and enforced by the server.
+VeriCite is a real, runnable full-stack GenAI SaaS workspace: teams upload the documents they trust, ask questions in plain language, and receive answers whose claims are checked against numbered passages from their own library before the answer is displayed. This is not a landing-page mock. Accounts, sessions, documents, vector chunks, research threads, citations, verification reports, usage metering and API keys are persisted and enforced by the server.
 
 <p align="center"><strong>Build with love and caffeine by BB24</strong></p>
 
@@ -13,7 +13,9 @@ VeriCite is a real, runnable full-stack GenAI SaaS workspace: teams upload the d
 | Accounts & sessions | Email registration and login, scrypt password hashing, opaque 256-bit session tokens stored as hashes, HttpOnly SameSite cookies, logout and expiry |
 | Source library | Paste text, upload `.txt` / `.md` / `.csv`, or import a public web page; safe HTML-to-text extraction; paragraph-aware chunking; delete sources |
 | Retrieval | Gemini embeddings stored as vectors with cosine similarity plus a lexical relevance signal; graceful lexical fallback if embeddings are unavailable |
-| AI research | Live Google Gemini streaming through server-sent events; prompt constrained to retrieved sources; inline `[1]` citations mapped to evidence cards |
+| AI research | Live Google Gemini generation; prompt constrained to retrieved sources; inline `[1]` citations mapped to evidence cards |
+| Citation verification | Draft is buffered, split into claims, and every cited passage is checked before display. The checker must return `supported`, `partial` or `unsupported` plus a verbatim quote that is deterministically verified against the passage. Unsupported claims are removed; if none survive, VeriCite refuses instead of showing the draft |
+| Evaluation | Fixed 45-question Northstar benchmark (35 answerable, 10 unanswerable) with citation precision, citation recall, refusal accuracy and answer-rate gates |
 | Persistence | Research threads, user/assistant messages and each answer's source list survive refresh and sign-out |
 | Usage & plans | Monthly question allowance, source and API-key limits enforced server-side; usage dashboard and resets |
 | Developer API | Create a `vc_live_…` key shown once, list prefixes, revoke instantly; bearer-authenticated `POST /api/v1/research` |
@@ -37,6 +39,12 @@ Run the automated API suite:
 npm test
 ```
 
+Run the live Northstar evaluation when `GEMINI_API_KEY` is configured:
+
+```bash
+npm run eval
+```
+
 The live answer path requires `GEMINI_API_KEY`. Without it, accounts and document management still work and the UI clearly reports `AI setup needed`; research calls are refused with HTTP 503 rather than faking an answer.
 
 ### Environment
@@ -45,6 +53,7 @@ The live answer path requires `GEMINI_API_KEY`. Without it, accounts and documen
 | --- | --- | --- |
 | `GEMINI_API_KEY` | — | Required for live answers and semantic embeddings |
 | `GEMINI_CHAT_MODEL` | `gemini-2.5-flash` | Generation model |
+| `GEMINI_VERIFY_MODEL` | falls back to `GEMINI_CHAT_MODEL` | Claim-level citation checker model |
 | `GEMINI_EMBED_MODEL` | `gemini-embedding-001` | Embedding model |
 | `PORT` | `8787` | HTTP port |
 | `VERICITE_DB` | `./data/vericite.db` | SQLite database path |
@@ -72,14 +81,15 @@ flowchart LR
   EMB --> DB[(SQLite WAL<br/>users, documents, chunks, vectors)]
   RES --> RET[Hybrid retriever<br/>cosine + lexical]
   RET --> DB
-  RES --> LLM[Gemini streaming<br/>cited answer]
-  LLM --> SSE[SSE response]
-  SSE --> U
+  RES --> LLM[Gemini draft<br/>buffered, never shown raw]
+  LLM --> VERIFY[Claim-level verifier<br/>entailment + verbatim quote check]
+  VERIFY -->|supported claims only| SSE[SSE verified answer]
+  VERIFY -->|nothing supported| REFUSE[Standard refusal]
   RES --> USAGE[(Usage ledger)]
   GW --> KEYS[API keys<br/>SHA-256 hashes only]
 ```
 
-The request path mirrors a typical GenAI SaaS architecture: client → API gateway/auth → business services → retrieval and model calls → persistence → streamed UI. The single-node distribution deliberately embeds storage to stay dependency-free: SQLite in WAL mode with vector blobs inside the database. At multi-instance scale, swap the storage adapter for PostgreSQL + pgvector and a shared rate-limit cache such as Redis; the service boundaries and API contract stay the same.
+The request path mirrors a typical GenAI SaaS architecture: client → API gateway/auth → business services → retrieval → buffered draft → citation verification gate → persistence → streamed UI. The gate is fail-closed: a missing verifier, malformed checker response, out-of-range citation or fabricated evidence quote blocks the answer. The raw draft is never emitted to the browser. The single-node distribution deliberately embeds storage to stay dependency-free: SQLite in WAL mode with vector blobs inside the database. At multi-instance scale, swap the storage adapter for PostgreSQL + pgvector and a shared rate-limit cache such as Redis; the service boundaries and API contract stay the same.
 
 ### Project layout
 
@@ -87,15 +97,22 @@ The request path mirrors a typical GenAI SaaS architecture: client → API gatew
 vericite/
 ├── server.mjs              # entry point + graceful shutdown
 ├── src/
-│   ├── app.mjs             # HTTP router, auth, services, streaming
-│   ├── ai.mjs              # Gemini streaming + embeddings
+│   ├── app.mjs             # HTTP router, auth, services, SSE
+│   ├── pipeline.mjs        # buffered draft → verification → final answer
+│   ├── verification.mjs    # claim extraction, quote audit, fail-closed pruning
+│   ├── eval.mjs            # Northstar benchmark runner + metrics
+│   ├── ai.mjs              # Gemini generation, verifier + embeddings
 │   ├── db.mjs              # schema + SQLite lifecycle
 │   ├── ingest.mjs          # chunking + safe URL extraction
 │   ├── retrieval.mjs       # hybrid ranking
 │   ├── security.mjs        # scrypt, tokens, validation
 │   └── config.mjs          # env + plan entitlements
 ├── public/                 # responsive SPA: HTML/CSS/JS, local fonts
+├── eval/northstar.v1.json  # 45 fixed cases + five gold passages
+├── scripts/eval.mjs        # npm run eval
 ├── test/api.test.mjs       # end-to-end API tests
+├── test/verification.test.mjs
+├── test/eval.test.mjs
 ├── Dockerfile
 ├── docker-compose.yml
 └── .env.example
@@ -116,7 +133,7 @@ All session routes use the `vc_session` cookie set at sign-up/login.
 | `POST` | `/api/documents` | session | Add `{ title, content, sourceType }` |
 | `POST` | `/api/documents/url` | session | Fetch and index `{ url, title? }` |
 | `DELETE` | `/api/documents/:id` | session | Remove source and chunks |
-| `POST` | `/api/research/stream` | session | SSE stream: `meta`, `delta`, `done`, `error` |
+| `POST` | `/api/research/stream` | session | SSE: `meta`, `verifying`, `delta` (verified answer only), `done`, `error` |
 | `GET` | `/api/threads` | session | Recent research threads |
 | `GET` | `/api/threads/:id` | session | Messages with saved sources |
 | `DELETE` | `/api/threads/:id` | session | Delete a thread |
@@ -144,11 +161,32 @@ Response:
   "sources": [
     { "number": 1, "documentId": 12, "passage": 2, "title": "Risk register", "excerpt": "…", "score": 0.81 }
   ],
+  "verification": {
+    "version": "claim-check-v1",
+    "status": "verified",
+    "totalClaims": 3, "keptClaims": 3, "removedClaims": 0,
+    "citations": [{ "claimId": "c1", "number": 1, "verdict": "supported", "evidenceQuote": "…verbatim passage…" }]
+  },
   "threadId": 7,
   "messageId": 19,
   "usage": { "questionsUsed": 4, "questionsLimit": 30 }
 }
 ```
+
+## Citation verification and evaluation
+
+**Runtime gate.** VeriCite buffers the model draft, extracts sentence-level claims and their `[n]` markers, then asks a separate verification prompt (temperature 0) whether each cited passage supports its claim. The checker returns `supported`, `partial` or `unsupported` and an evidence quote. The server does not trust that verdict alone: the quote must match an exact contiguous substring of the cited passage after whitespace and typography normalization. Only `supported` pairs survive. Failed markers are stripped; a claim with no surviving citation is removed. If no claims survive, the user gets a refusal rather than an unverified answer. Verification metadata is stored with the message and shown in the UI with verified evidence quotes.
+
+**Evaluation set.** `eval/northstar.v1.json` defines five synthetic company documents and 45 fixed questions: 35 answerable with a known document and expected fact, plus 10 questions the documents cannot answer. `npm run eval` runs the same pipeline into an in-memory workspace and writes `eval/results/latest.json` and `latest.md`.
+
+| Metric | Definition | Default gate |
+| --- | --- | ---: |
+| Citation precision | Share of displayed citations whose source is the gold document and whose claim contains the expected fact | >= 95% |
+| Citation recall | Share of displayed factual claims carrying a citation | >= 100% |
+| Refusal accuracy | Share of unanswerable questions that end in a refusal | >= 90% |
+| Answer rate | Share of answerable questions that receive a verified answer rather than a false refusal | >= 80% |
+
+The run exits non-zero when any gate fails or a pipeline error occurs. Treat the dataset as versioned: add new cases rather than rewriting existing labels, so a score is comparable across prompt and model changes.
 
 ## Plans
 
@@ -172,10 +210,12 @@ Entitlements live in `src/config.mjs` and are enforced server-side. This release
 `npm test` covers:
 
 - registration, session cookie, logout, failed login and duplicate email;
-- document ingestion, hybrid indexing and answer streaming;
-- source citations and thread/message persistence;
-- public API with key creation, use, rejection and revocation;
-- empty-source handling, validation and deletion.
+- ingestion, hybrid indexing and the buffered `verifying → delta → done` flow;
+- claim extraction, unsupported-claim removal, partial-citation stripping and missing-citation removal;
+- fabricated evidence quotes, invalid verdicts, out-of-range citations and missing-verifier fail-closed behaviour;
+- persisted verification reports and source evidence quotes;
+- public API key creation, use, rejection and revocation;
+- evaluation metrics, gate failure and all 45 Northstar gold labels.
 
 ---
 
