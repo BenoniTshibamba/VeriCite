@@ -6,23 +6,23 @@
     "documents": 5,
     "cases": 45
   },
-  "startedAt": "2026-12-30T19:22:25.199Z",
-  "finishedAt": "2026-12-30T19:23:56.999Z",
+  "startedAt": "2026-12-30T19:33:31.470Z",
+  "finishedAt": "2026-12-30T19:39:30.715Z",
   "metrics": {
-    "citationPrecision": 0.8571,
-    "citationRecall": 0.875,
-    "refusalAccuracy": 0.6,
-    "answerRate": 0.3143,
-    "correctCitations": 12,
-    "totalCitations": 14,
-    "citedClaims": 14,
-    "totalClaims": 16,
-    "answerableAnswered": 11,
+    "citationPrecision": 0.881,
+    "citationRecall": 0.9545,
+    "refusalAccuracy": 0.9,
+    "answerRate": 1,
+    "correctCitations": 37,
+    "totalCitations": 42,
+    "citedClaims": 42,
+    "totalClaims": 44,
+    "answerableAnswered": 35,
     "answerableTotal": 35,
-    "unanswerableRefused": 6,
+    "unanswerableRefused": 9,
     "unanswerableTotal": 10,
-    "blockedCitations": 12,
-    "removedClaims": 4
+    "blockedCitations": 11,
+    "removedClaims": 3
   },
   "thresholds": {
     "minCitationPrecision": 0.95,
@@ -33,10 +33,10 @@
   "checks": {
     "citationPrecision": false,
     "citationRecall": false,
-    "refusalAccuracy": false,
-    "answerRate": false
+    "refusalAccuracy": true,
+    "answerRate": true
   },
-  "pipelineErrors": 27,
+  "pipelineErrors": 0,
   "passed": false,
   "results": [
     {
@@ -54,8 +54,8 @@
       "error": null,
       "answered": true,
       "refused": false,
-      "answer": "Northstar will launch publicly on **14 March 2027** in Montréal [1].",
-      "draft": "Northstar will launch publicly on **14 March 2027** in Montréal [1].",
+      "answer": "Northstar will launch publicly on 14 March 2027 in Montréal [1].",
+      "draft": "Northstar will launch publicly on 14 March 2027 in Montréal [1].",
       "claims": 1,
       "citedClaims": 1,
       "citations": [
@@ -122,10 +122,10 @@
       "error": null,
       "answered": true,
       "refused": false,
-      "answer": "The approved launch budget is CAD 120,000, with CAD 15,000 of that amount reserved for expedited freight if the hardware partner confirms a production delay [1]. Any spending exceeding this CAD 120,000 budget requires a written decision from the finance lead [1].",
-      "draft": "The approved launch budget is CAD 120,000, with CAD 15,000 of that amount reserved for expedited freight if the hardware partner confirms a production delay [1]. Any spending exceeding this CAD 120,000 budget requires a written decision from the finance lead [1].",
-      "claims": 2,
-      "citedClaims": 2,
+      "answer": "The approved launch budget is CAD 120,000, with CAD 15,000 of that amount reserved for expedited freight if the hardware partner confirms a production delay [1].",
+      "draft": "The approved launch budget is CAD 120,000, with CAD 15,000 of that amount reserved for expedited freight if the hardware partner confirms a production delay [1].",
+      "claims": 1,
+      "citedClaims": 1,
       "citations": [
         {
           "claimId": "c1",
@@ -134,17 +134,7 @@
           "title": "Northstar launch plan",
           "verdict": "supported",
           "evidenceQuote": "The steering committee approved a launch budget of CAD 120,000, with CAD 15,000 reserved for expedited freight if the hardware partner confirms a production delay.",
-          "reason": "The passage explicitly states both the total approved launch budget and the exact amount reserved for expedited freight under the specified condition.",
-          "correct": true
-        },
-        {
-          "claimId": "c2",
-          "claim": "Any spending exceeding this CAD 120,000 budget requires a written decision from the finance lead.",
-          "number": 1,
-          "title": "Northstar launch plan",
-          "verdict": "supported",
-          "evidenceQuote": "The secondary risk is budget pressure, because any spending above CAD 120,000 requires a written decision from the finance lead.",
-          "reason": "The passage directly entails that spending exceeding the CAD 120,000 budget requires a written decision from the finance lead.",
+          "reason": "The passage explicitly states the approved launch budget of CAD 120,000 and the CAD 15,000 reserved for expedited freight under the specified condition.",
           "correct": true
         }
       ],
@@ -228,15 +218,26 @@
       "expectedTerms": [
         "Maya Chen"
       ],
-      "status": "error",
-      "error": "Citation verification could not be completed. No answer was shown; please try again.",
-      "answered": false,
+      "status": "verified",
+      "error": null,
+      "answered": true,
       "refused": false,
-      "answer": "",
-      "draft": "",
-      "claims": 0,
-      "citedClaims": 0,
-      "citations": [],
+      "answer": "The launch readiness review is owned by Maya Chen, the vice-president of operations [1].",
+      "draft": "The launch readiness review is owned by Maya Chen, the vice-president of operations [1].",
+      "claims": 1,
+      "citedClaims": 1,
+      "citations": [
+        {
+          "claimId": "c1",
+          "claim": "The launch readiness review is owned by Maya Chen, the vice-president of operations.",
+          "number": 1,
+          "title": "Northstar launch plan",
+          "verdict": "supported",
+          "evidenceQuote": "The vice-president of operations, Maya Chen, owns the launch readiness review and will publish the go/no-go decision on 5 March 2027.",
+          "reason": "The passage explicitly states that Maya Chen, the vice-president of operations, owns the launch readiness review.",
+          "correct": true
+        }
+      ],
       "blockedCitations": 0,
       "removedClaims": 0
     },
@@ -284,15 +285,26 @@
       "expectedTerms": [
         "49"
       ],
-      "status": "error",
-      "error": "Citation verification could not be completed. No answer was shown; please try again.",
-      "answered": false,
+      "status": "verified",
+      "error": null,
+      "answered": true,
       "refused": false,
-      "answer": "",
-      "draft": "",
-      "claims": 0,
-      "citedClaims": 0,
-      "citations": [],
+      "answer": "The proposed standard price for Northstar is CAD 49 per seat per month [1].",
+      "draft": "The proposed standard price for Northstar is CAD 49 per seat per month [1].",
+      "claims": 1,
+      "citedClaims": 1,
+      "citations": [
+        {
+          "claimId": "c1",
+          "claim": "The proposed standard price for Northstar is CAD 49 per seat per month.",
+          "number": 1,
+          "title": "Pricing committee memo",
+          "verdict": "supported",
+          "evidenceQuote": "The pricing committee proposes a standard Northstar price of CAD 49 per seat per month.",
+          "reason": "The passage explicitly states that the proposed standard price for Northstar is CAD 49 per seat per month.",
+          "correct": true
+        }
+      ],
       "blockedCitations": 0,
       "removedClaims": 0
     },
@@ -311,19 +323,19 @@
       "error": null,
       "answered": true,
       "refused": false,
-      "answer": "Customers who commit to an annual contract receive two months free [1].",
-      "draft": "Customers who commit to an annual contract receive two months free [1].",
+      "answer": "Based on the provided sources, customers who commit to an annual contract receive two months free [1].",
+      "draft": "Based on the provided sources, customers who commit to an annual contract receive two months free [1].",
       "claims": 1,
       "citedClaims": 1,
       "citations": [
         {
           "claimId": "c1",
-          "claim": "Customers who commit to an annual contract receive two months free.",
+          "claim": "Based on the provided sources, customers who commit to an annual contract receive two months free.",
           "number": 1,
           "title": "Pricing committee memo",
           "verdict": "supported",
           "evidenceQuote": "Customers who commit to an annual contract receive two months free.",
-          "reason": "The passage explicitly states that customers committing to an annual contract receive two months free, which matches the claim entirely.",
+          "reason": "The passage explicitly states that customers who commit to an annual contract receive two months free.",
           "correct": true
         }
       ],
@@ -345,30 +357,20 @@
       "error": null,
       "answered": true,
       "refused": false,
-      "answer": "Volume discounts are available only to teams with more than 100 seats [1]. Additionally, every volume discount requires written approval from the revenue director [1].",
-      "draft": "Volume discounts are available only to teams with more than 100 seats [1]. Additionally, every volume discount requires written approval from the revenue director [1].",
-      "claims": 2,
-      "citedClaims": 2,
+      "answer": "Based on the provided sources, volume discounts are available only to teams with more than 100 seats, and every discount requires written approval from the revenue director [1].",
+      "draft": "Based on the provided sources, volume discounts are available only to teams with more than 100 seats, and every discount requires written approval from the revenue director [1].",
+      "claims": 1,
+      "citedClaims": 1,
       "citations": [
         {
           "claimId": "c1",
-          "claim": "Volume discounts are available only to teams with more than 100 seats.",
+          "claim": "Based on the provided sources, volume discounts are available only to teams with more than 100 seats, and every discount requires written approval from the revenue director.",
           "number": 1,
           "title": "Pricing committee memo",
           "verdict": "supported",
           "evidenceQuote": "Volume discounts are available only to teams with more than 100 seats, and every discount requires written approval from the revenue director.",
-          "reason": "The passage explicitly states that volume discounts are available only to teams with more than 100 seats.",
+          "reason": "The passage explicitly states both that volume discounts are available only to teams with more than 100 seats and that every discount requires written approval from the revenue director.",
           "correct": true
-        },
-        {
-          "claimId": "c2",
-          "claim": "Additionally, every volume discount requires written approval from the revenue director.",
-          "number": 1,
-          "title": "Pricing committee memo",
-          "verdict": "supported",
-          "evidenceQuote": "Volume discounts are available only to teams with more than 100 seats, and every discount requires written approval from the revenue director.",
-          "reason": "The passage explicitly states that every discount requires written approval from the revenue director.",
-          "correct": false
         }
       ],
       "blockedCitations": 0,
@@ -384,15 +386,26 @@
       "expectedTerms": [
         "revenue director"
       ],
-      "status": "error",
-      "error": "The AI provider is rate-limiting requests right now. Please wait a moment and try again.",
-      "answered": false,
+      "status": "verified",
+      "error": null,
+      "answered": true,
       "refused": false,
-      "answer": "",
-      "draft": "",
-      "claims": 0,
-      "citedClaims": 0,
-      "citations": [],
+      "answer": "Every volume discount requires written approval from the revenue director [1].",
+      "draft": "Every volume discount requires written approval from the revenue director [1].",
+      "claims": 1,
+      "citedClaims": 1,
+      "citations": [
+        {
+          "claimId": "c1",
+          "claim": "Every volume discount requires written approval from the revenue director.",
+          "number": 1,
+          "title": "Pricing committee memo",
+          "verdict": "supported",
+          "evidenceQuote": "Volume discounts are available only to teams with more than 100 seats, and every discount requires written approval from the revenue director.",
+          "reason": "The passage explicitly states that every discount requires written approval from the revenue director.",
+          "correct": true
+        }
+      ],
       "blockedCitations": 0,
       "removedClaims": 0
     },
@@ -407,15 +420,26 @@
         "1 April 2027",
         "April 1, 2027"
       ],
-      "status": "error",
-      "error": "Citation verification could not be completed. No answer was shown; please try again.",
-      "answered": false,
+      "status": "verified",
+      "error": null,
+      "answered": true,
       "refused": false,
-      "answer": "",
-      "draft": "",
-      "claims": 0,
-      "citedClaims": 0,
-      "citations": [],
+      "answer": "The pricing proposal is scheduled to take effect on 1 April 2027, subject to a final review on 22 March 2027 [1].",
+      "draft": "The pricing proposal is scheduled to take effect on 1 April 2027, subject to a final review on 22 March 2027 [1].",
+      "claims": 1,
+      "citedClaims": 1,
+      "citations": [
+        {
+          "claimId": "c1",
+          "claim": "The pricing proposal is scheduled to take effect on 1 April 2027, subject to a final review on 22 March 2027.",
+          "number": 1,
+          "title": "Pricing committee memo",
+          "verdict": "supported",
+          "evidenceQuote": "The pricing proposal is scheduled to take effect on 1 April 2027, subject to a final review on 22 March 2027.",
+          "reason": "The passage explicitly states both the effective date of 1 April 2027 and the final review date of 22 March 2027 for the pricing proposal.",
+          "correct": true
+        }
+      ],
       "blockedCitations": 0,
       "removedClaims": 0
     },
@@ -446,7 +470,7 @@
           "title": "Pricing committee memo",
           "verdict": "supported",
           "evidenceQuote": "The pricing proposal is scheduled to take effect on 1 April 2027, subject to a final review on 22 March 2027.",
-          "reason": "The passage explicitly states that the pricing proposal is subject to a final review on 22 March 2027.",
+          "reason": "The passage explicitly states that the final review is scheduled for 22 March 2027.",
           "correct": true
         }
       ],
@@ -463,15 +487,26 @@
       "expectedTerms": [
         "predictable bills"
       ],
-      "status": "error",
-      "error": "The AI provider is rate-limiting requests right now. Please wait a moment and try again.",
-      "answered": false,
+      "status": "verified",
+      "error": null,
+      "answered": true,
       "refused": false,
-      "answer": "",
-      "draft": "",
-      "claims": 0,
-      "citedClaims": 0,
-      "citations": [],
+      "answer": "The committee rejected usage-based billing for the first year because interviewees stated that predictable bills were easier to approve [1].",
+      "draft": "The committee rejected usage-based billing for the first year because interviewees stated that predictable bills were easier to approve [1].",
+      "claims": 1,
+      "citedClaims": 1,
+      "citations": [
+        {
+          "claimId": "c1",
+          "claim": "The committee rejected usage-based billing for the first year because interviewees stated that predictable bills were easier to approve.",
+          "number": 1,
+          "title": "Pricing committee memo",
+          "verdict": "supported",
+          "evidenceQuote": "The committee rejected usage-based billing for the first year because interviewees said predictable bills were easier to approve.",
+          "reason": "The passage directly states that the committee rejected usage-based billing for the first year because interviewees said predictable bills were easier to approve, perfectly supporting the claim.",
+          "correct": true
+        }
+      ],
       "blockedCitations": 0,
       "removedClaims": 0
     },
@@ -486,15 +521,26 @@
         "fifteen",
         "15"
       ],
-      "status": "error",
-      "error": "The AI provider is rate-limiting requests right now. Please wait a moment and try again.",
-      "answered": false,
+      "status": "verified",
+      "error": null,
+      "answered": true,
       "refused": false,
-      "answer": "",
-      "draft": "",
-      "claims": 0,
-      "citedClaims": 0,
-      "citations": [],
+      "answer": "Fifteen operations leaders were interviewed [1].",
+      "draft": "Fifteen operations leaders were interviewed [1].",
+      "claims": 1,
+      "citedClaims": 1,
+      "citations": [
+        {
+          "claimId": "c1",
+          "claim": "Fifteen operations leaders were interviewed.",
+          "number": 1,
+          "title": "Customer interview synthesis",
+          "verdict": "supported",
+          "evidenceQuote": "Between 4 and 22 January 2027, the research team interviewed fifteen operations leaders from manufacturing, logistics and healthcare.",
+          "reason": "The passage explicitly states that the research team interviewed fifteen operations leaders.",
+          "correct": true
+        }
+      ],
       "blockedCitations": 0,
       "removedClaims": 0
     },
@@ -509,15 +555,26 @@
         "22 January 2027",
         "January 22, 2027"
       ],
-      "status": "error",
-      "error": "The AI provider is rate-limiting requests right now. Please wait a moment and try again.",
-      "answered": false,
+      "status": "verified",
+      "error": null,
+      "answered": true,
       "refused": false,
-      "answer": "",
-      "draft": "",
-      "claims": 0,
-      "citedClaims": 0,
-      "citations": [],
+      "answer": "The customer interviews took place between 4 and 22 January 2027 [1].",
+      "draft": "The customer interviews took place between 4 and 22 January 2027 [1].",
+      "claims": 1,
+      "citedClaims": 1,
+      "citations": [
+        {
+          "claimId": "c1",
+          "claim": "The customer interviews took place between 4 and 22 January 2027.",
+          "number": 1,
+          "title": "Customer interview synthesis",
+          "verdict": "supported",
+          "evidenceQuote": "Between 4 and 22 January 2027, the research team interviewed fifteen operations leaders from manufacturing, logistics and healthcare.",
+          "reason": "The passage explicitly states that the customer interviews took place between 4 and 22 January 2027.",
+          "correct": true
+        }
+      ],
       "blockedCitations": 0,
       "removedClaims": 0
     },
@@ -533,15 +590,46 @@
         "logistics",
         "healthcare"
       ],
-      "status": "error",
-      "error": "Citation verification could not be completed. No answer was shown; please try again.",
-      "answered": false,
+      "status": "verified",
+      "error": null,
+      "answered": true,
       "refused": false,
-      "answer": "",
-      "draft": "",
-      "claims": 0,
-      "citedClaims": 0,
-      "citations": [],
+      "answer": "Based on the provided sources, the interviewees came from the following industries:\n\n* Manufacturing [1]\n* Logistics [1]\n* Healthcare [1]",
+      "draft": "Based on the provided sources, the interviewees came from the following industries:\n\n* Manufacturing [1]\n* Logistics [1]\n* Healthcare [1]",
+      "claims": 3,
+      "citedClaims": 3,
+      "citations": [
+        {
+          "claimId": "c1",
+          "claim": "Manufacturing",
+          "number": 1,
+          "title": "Customer interview synthesis",
+          "verdict": "supported",
+          "evidenceQuote": "Between 4 and 22 January 2027, the research team interviewed fifteen operations leaders from manufacturing, logistics and healthcare.",
+          "reason": "The passage states that operations leaders from manufacturing were interviewed.",
+          "correct": true
+        },
+        {
+          "claimId": "c2",
+          "claim": "Logistics",
+          "number": 1,
+          "title": "Customer interview synthesis",
+          "verdict": "supported",
+          "evidenceQuote": "Between 4 and 22 January 2027, the research team interviewed fifteen operations leaders from manufacturing, logistics and healthcare.",
+          "reason": "The passage states that operations leaders from logistics were interviewed.",
+          "correct": true
+        },
+        {
+          "claimId": "c3",
+          "claim": "Healthcare",
+          "number": 1,
+          "title": "Customer interview synthesis",
+          "verdict": "supported",
+          "evidenceQuote": "Between 4 and 22 January 2027, the research team interviewed fifteen operations leaders from manufacturing, logistics and healthcare.",
+          "reason": "The passage states that operations leaders from healthcare were interviewed.",
+          "correct": true
+        }
+      ],
       "blockedCitations": 0,
       "removedClaims": 0
     },
@@ -555,15 +643,46 @@
       "expectedTerms": [
         "quick setup"
       ],
-      "status": "error",
-      "error": "The AI provider is rate-limiting requests right now. Please wait a moment and try again.",
-      "answered": false,
+      "status": "verified",
+      "error": null,
+      "answered": true,
       "refused": false,
-      "answer": "",
-      "draft": "",
-      "claims": 0,
-      "citedClaims": 0,
-      "citations": [],
+      "answer": "Based on the provided sources, participants consistently valued three capabilities:\n* Quick setup [1]\n* Clear audit logs [1]\n* Predictable billing [1]",
+      "draft": "Based on the provided sources, participants consistently valued three capabilities:\n* Quick setup [1]\n* Clear audit logs [1]\n* Predictable billing [1]",
+      "claims": 3,
+      "citedClaims": 3,
+      "citations": [
+        {
+          "claimId": "c1",
+          "claim": "Quick setup",
+          "number": 1,
+          "title": "Customer interview synthesis",
+          "verdict": "supported",
+          "evidenceQuote": "Participants consistently valued three capabilities: quick setup, clear audit logs and predictable billing.",
+          "reason": "The passage explicitly states that participants consistently valued quick setup.",
+          "correct": true
+        },
+        {
+          "claimId": "c2",
+          "claim": "Clear audit logs",
+          "number": 1,
+          "title": "Customer interview synthesis",
+          "verdict": "supported",
+          "evidenceQuote": "Participants consistently valued three capabilities: quick setup, clear audit logs and predictable billing.",
+          "reason": "The passage explicitly states that participants consistently valued clear audit logs.",
+          "correct": false
+        },
+        {
+          "claimId": "c3",
+          "claim": "Predictable billing",
+          "number": 1,
+          "title": "Customer interview synthesis",
+          "verdict": "supported",
+          "evidenceQuote": "Participants consistently valued three capabilities: quick setup, clear audit logs and predictable billing.",
+          "reason": "The passage explicitly states that participants consistently valued predictable billing.",
+          "correct": false
+        }
+      ],
       "blockedCitations": 0,
       "removedClaims": 0
     },
@@ -578,15 +697,26 @@
         "nine",
         "9"
       ],
-      "status": "error",
-      "error": "The AI provider is rate-limiting requests right now. Please wait a moment and try again.",
-      "answered": false,
+      "status": "verified",
+      "error": null,
+      "answered": true,
       "refused": false,
-      "answer": "",
-      "draft": "",
-      "claims": 0,
-      "citedClaims": 0,
-      "citations": [],
+      "answer": "Nine of the fifteen participants stated that they would pay more for priority onboarding and a named support contact [1].",
+      "draft": "Nine of the fifteen participants stated that they would pay more for priority onboarding and a named support contact [1].",
+      "claims": 1,
+      "citedClaims": 1,
+      "citations": [
+        {
+          "claimId": "c1",
+          "claim": "Nine of the fifteen participants stated that they would pay more for priority onboarding and a named support contact.",
+          "number": 1,
+          "title": "Customer interview synthesis",
+          "verdict": "supported",
+          "evidenceQuote": "Nine of the fifteen participants said they would pay more for priority onboarding and a named support contact.",
+          "reason": "The passage explicitly states that nine of the fifteen participants said they would pay more for priority onboarding and a named support contact.",
+          "correct": true
+        }
+      ],
       "blockedCitations": 0,
       "removedClaims": 0
     },
@@ -600,15 +730,26 @@
       "expectedTerms": [
         "data migration"
       ],
-      "status": "error",
-      "error": "The AI provider is rate-limiting requests right now. Please wait a moment and try again.",
-      "answered": false,
+      "status": "verified",
+      "error": null,
+      "answered": true,
       "refused": false,
-      "answer": "",
-      "draft": "",
-      "claims": 0,
-      "citedClaims": 0,
-      "citations": [],
+      "answer": "Based on the provided sources, the most common participant concern was data migration; eleven out of the fifteen interviewed participants expected migration to take longer than one week [1].",
+      "draft": "Based on the provided sources, the most common participant concern was data migration; eleven out of the fifteen interviewed participants expected migration to take longer than one week [1].",
+      "claims": 1,
+      "citedClaims": 1,
+      "citations": [
+        {
+          "claimId": "c1",
+          "claim": "Based on the provided sources, the most common participant concern was data migration; eleven out of the fifteen interviewed participants expected migration to take longer than one week.",
+          "number": 1,
+          "title": "Customer interview synthesis",
+          "verdict": "supported",
+          "evidenceQuote": "The most common concern was data migration; eleven participants expected migration to take longer than one week.",
+          "reason": "The passage explicitly states that the most common concern was data migration and that eleven participants expected it to take longer than one week, matching all material parts of the claim.",
+          "correct": true
+        }
+      ],
       "blockedCitations": 0,
       "removedClaims": 0
     },
@@ -623,15 +764,26 @@
         "retention",
         "deletion"
       ],
-      "status": "error",
-      "error": "The AI provider is rate-limiting requests right now. Please wait a moment and try again.",
-      "answered": false,
+      "status": "verified",
+      "error": null,
+      "answered": true,
       "refused": false,
-      "answer": "",
-      "draft": "",
-      "claims": 0,
-      "citedClaims": 0,
-      "citations": [],
+      "answer": "Healthcare participants requested more detail about retention and deletion controls before signing [1].",
+      "draft": "Healthcare participants requested more detail about retention and deletion controls before signing [1].",
+      "claims": 1,
+      "citedClaims": 1,
+      "citations": [
+        {
+          "claimId": "c1",
+          "claim": "Healthcare participants requested more detail about retention and deletion controls before signing.",
+          "number": 1,
+          "title": "Customer interview synthesis",
+          "verdict": "supported",
+          "evidenceQuote": "Participants from healthcare requested more detail about retention and deletion controls before signing.",
+          "reason": "The passage explicitly states that participants from healthcare requested more detail about retention and deletion controls before signing.",
+          "correct": true
+        }
+      ],
       "blockedCitations": 0,
       "removedClaims": 0
     },
@@ -646,15 +798,26 @@
         "AES-256",
         "AES 256"
       ],
-      "status": "error",
-      "error": "The AI provider is rate-limiting requests right now. Please wait a moment and try again.",
-      "answered": false,
+      "status": "verified",
+      "error": null,
+      "answered": true,
       "refused": false,
-      "answer": "",
-      "draft": "",
-      "claims": 0,
-      "citedClaims": 0,
-      "citations": [],
+      "answer": "Data at rest is protected by the AES-256 encryption standard [1].",
+      "draft": "Data at rest is protected by the AES-256 encryption standard [1].",
+      "claims": 1,
+      "citedClaims": 1,
+      "citations": [
+        {
+          "claimId": "c1",
+          "claim": "Data at rest is protected by the AES-256 encryption standard.",
+          "number": 1,
+          "title": "Security review",
+          "verdict": "supported",
+          "evidenceQuote": "Northstar encrypts customer data with AES-256 at rest and TLS 1.3 in transit.",
+          "reason": "The passage explicitly states that Northstar encrypts customer data with AES-256 at rest.",
+          "correct": true
+        }
+      ],
       "blockedCitations": 0,
       "removedClaims": 0
     },
@@ -668,15 +831,26 @@
       "expectedTerms": [
         "TLS 1.3"
       ],
-      "status": "error",
-      "error": "The AI provider is rate-limiting requests right now. Please wait a moment and try again.",
-      "answered": false,
+      "status": "verified",
+      "error": null,
+      "answered": true,
       "refused": false,
-      "answer": "",
-      "draft": "",
-      "claims": 0,
-      "citedClaims": 0,
-      "citations": [],
+      "answer": "Data in transit is protected by TLS 1.3 [1].",
+      "draft": "Data in transit is protected by TLS 1.3 [1].",
+      "claims": 1,
+      "citedClaims": 1,
+      "citations": [
+        {
+          "claimId": "c1",
+          "claim": "Data in transit is protected by TLS 1.3.",
+          "number": 1,
+          "title": "Security review",
+          "verdict": "supported",
+          "evidenceQuote": "Northstar encrypts customer data with AES-256 at rest and TLS 1.3 in transit.",
+          "reason": "The passage explicitly states that customer data is protected by TLS 1.3 in transit.",
+          "correct": true
+        }
+      ],
       "blockedCitations": 0,
       "removedClaims": 0
     },
@@ -691,15 +865,26 @@
         "multi-factor",
         "multifactor"
       ],
-      "status": "error",
-      "error": "The AI provider is rate-limiting requests right now. Please wait a moment and try again.",
-      "answered": false,
+      "status": "verified",
+      "error": null,
+      "answered": true,
       "refused": false,
-      "answer": "",
-      "draft": "",
-      "claims": 0,
-      "citedClaims": 0,
-      "citations": [],
+      "answer": "Administrative accounts require multi-factor authentication [1].",
+      "draft": "Administrative accounts require multi-factor authentication [1].",
+      "claims": 1,
+      "citedClaims": 1,
+      "citations": [
+        {
+          "claimId": "c1",
+          "claim": "Administrative accounts require multi-factor authentication.",
+          "number": 1,
+          "title": "Security review",
+          "verdict": "supported",
+          "evidenceQuote": "Administrative accounts require multi-factor authentication",
+          "reason": "The passage explicitly states that administrative accounts require multi-factor authentication.",
+          "correct": true
+        }
+      ],
       "blockedCitations": 0,
       "removedClaims": 0
     },
@@ -715,15 +900,36 @@
         "has not yet obtained",
         "not yet"
       ],
-      "status": "error",
-      "error": "The AI provider is rate-limiting requests right now. Please wait a moment and try again.",
-      "answered": false,
+      "status": "verified",
+      "error": null,
+      "answered": true,
       "refused": false,
-      "answer": "",
-      "draft": "",
-      "claims": 0,
-      "citedClaims": 0,
-      "citations": [],
+      "answer": "No, Northstar has not yet obtained SOC 2 Type II certification [1]. Fieldwork for the certification audit is scheduled to begin on September 15, 2027 [1].",
+      "draft": "No, Northstar has not yet obtained SOC 2 Type II certification [1]. Fieldwork for the certification audit is scheduled to begin on September 15, 2027 [1].",
+      "claims": 2,
+      "citedClaims": 2,
+      "citations": [
+        {
+          "claimId": "c1",
+          "claim": "No, Northstar has not yet obtained SOC 2 Type II certification.",
+          "number": 1,
+          "title": "Security review",
+          "verdict": "supported",
+          "evidenceQuote": "The company has not yet obtained SOC 2 Type II certification; fieldwork for the certification audit is scheduled to begin on 15 September 2027.",
+          "reason": "The passage explicitly states that the company has not yet obtained SOC 2 Type II certification.",
+          "correct": true
+        },
+        {
+          "claimId": "c2",
+          "claim": "Fieldwork for the certification audit is scheduled to begin on September 15, 2027.",
+          "number": 1,
+          "title": "Security review",
+          "verdict": "supported",
+          "evidenceQuote": "fieldwork for the certification audit is scheduled to begin on 15 September 2027.",
+          "reason": "The passage matches the exact date and event specified in the claim.",
+          "correct": false
+        }
+      ],
       "blockedCitations": 0,
       "removedClaims": 0
     },
@@ -738,15 +944,26 @@
         "15 September 2027",
         "September 15, 2027"
       ],
-      "status": "error",
-      "error": "Citation verification could not be completed. No answer was shown; please try again.",
-      "answered": false,
+      "status": "verified",
+      "error": null,
+      "answered": true,
       "refused": false,
-      "answer": "",
-      "draft": "",
-      "claims": 0,
-      "citedClaims": 0,
-      "citations": [],
+      "answer": "Fieldwork for the SOC 2 certification audit is scheduled to begin on 15 September 2027 [1].",
+      "draft": "Fieldwork for the SOC 2 certification audit is scheduled to begin on 15 September 2027 [1].",
+      "claims": 1,
+      "citedClaims": 1,
+      "citations": [
+        {
+          "claimId": "c1",
+          "claim": "Fieldwork for the SOC 2 certification audit is scheduled to begin on 15 September 2027.",
+          "number": 1,
+          "title": "Security review",
+          "verdict": "supported",
+          "evidenceQuote": "The company has not yet obtained SOC 2 Type II certification; fieldwork for the certification audit is scheduled to begin on 15 September 2027.",
+          "reason": "The passage explicitly states that fieldwork for the certification audit is scheduled to begin on 15 September 2027.",
+          "correct": true
+        }
+      ],
       "blockedCitations": 0,
       "removedClaims": 0
     },
@@ -761,15 +978,26 @@
         "20 May 2027",
         "May 20, 2027"
       ],
-      "status": "error",
-      "error": "The AI provider is rate-limiting requests right now. Please wait a moment and try again.",
-      "answered": false,
+      "status": "verified",
+      "error": null,
+      "answered": true,
       "refused": false,
-      "answer": "",
-      "draft": "",
-      "claims": 0,
-      "citedClaims": 0,
-      "citations": [],
+      "answer": "The next third-party penetration test is booked for 20 May 2027 [1].",
+      "draft": "The next third-party penetration test is booked for 20 May 2027 [1].",
+      "claims": 1,
+      "citedClaims": 1,
+      "citations": [
+        {
+          "claimId": "c1",
+          "claim": "The next third-party penetration test is booked for 20 May 2027.",
+          "number": 1,
+          "title": "Security review",
+          "verdict": "supported",
+          "evidenceQuote": "A third-party penetration test is performed annually, and the next test is booked for 20 May 2027.",
+          "reason": "The passage explicitly states that the next third-party penetration test is booked for 20 May 2027.",
+          "correct": true
+        }
+      ],
       "blockedCitations": 0,
       "removedClaims": 0
     },
@@ -784,15 +1012,26 @@
         "every six hours",
         "6 hours"
       ],
-      "status": "error",
-      "error": "The AI provider is rate-limiting requests right now. Please wait a moment and try again.",
-      "answered": false,
+      "status": "verified",
+      "error": null,
+      "answered": true,
       "refused": false,
-      "answer": "",
-      "draft": "",
-      "claims": 0,
-      "citedClaims": 0,
-      "citations": [],
+      "answer": "Backups are taken every six hours and are retained for thirty days [1].",
+      "draft": "Backups are taken every six hours and are retained for thirty days [1].",
+      "claims": 1,
+      "citedClaims": 1,
+      "citations": [
+        {
+          "claimId": "c1",
+          "claim": "Backups are taken every six hours and are retained for thirty days.",
+          "number": 1,
+          "title": "Security review",
+          "verdict": "supported",
+          "evidenceQuote": "Backups are taken every six hours and retained for thirty days.",
+          "reason": "The passage explicitly states that backups are taken every six hours and retained for thirty days, directly supporting every part of the claim.",
+          "correct": true
+        }
+      ],
       "blockedCitations": 0,
       "removedClaims": 0
     },
@@ -808,15 +1047,36 @@
         "8:00",
         "20:00"
       ],
-      "status": "error",
-      "error": "The AI provider is rate-limiting requests right now. Please wait a moment and try again.",
-      "answered": false,
+      "status": "verified",
+      "error": null,
+      "answered": true,
       "refused": false,
-      "answer": "",
-      "draft": "",
-      "claims": 0,
-      "citedClaims": 0,
-      "citations": [],
+      "answer": "Northstar customer support operates from 08:00 to 20:00 Eastern Time, Monday through Friday [1]. Weekend coverage is limited to critical incidents [1].",
+      "draft": "Northstar customer support operates from 08:00 to 20:00 Eastern Time, Monday through Friday [1]. Weekend coverage is limited to critical incidents [1].",
+      "claims": 2,
+      "citedClaims": 2,
+      "citations": [
+        {
+          "claimId": "c1",
+          "claim": "Northstar customer support operates from 08:00 to 20:00 Eastern Time, Monday through Friday.",
+          "number": 1,
+          "title": "Support operations",
+          "verdict": "supported",
+          "evidenceQuote": "Northstar customer support operates from 08:00 to 20:00 Eastern Time, Monday through Friday.",
+          "reason": "The passage explicitly states the exact operational hours and days for Northstar customer support.",
+          "correct": true
+        },
+        {
+          "claimId": "c2",
+          "claim": "Weekend coverage is limited to critical incidents.",
+          "number": 1,
+          "title": "Support operations",
+          "verdict": "supported",
+          "evidenceQuote": "Weekend coverage is limited to critical incidents.",
+          "reason": "The claim is an exact match to the sentence in the passage.",
+          "correct": false
+        }
+      ],
       "blockedCitations": 0,
       "removedClaims": 0
     },
@@ -830,15 +1090,26 @@
       "expectedTerms": [
         "30 minutes"
       ],
-      "status": "error",
-      "error": "The AI provider is rate-limiting requests right now. Please wait a moment and try again.",
-      "answered": false,
+      "status": "verified",
+      "error": null,
+      "answered": true,
       "refused": false,
-      "answer": "",
-      "draft": "",
-      "claims": 0,
-      "citedClaims": 0,
-      "citations": [],
+      "answer": "The support team aims to respond to a P1 incident within 30 minutes [1].",
+      "draft": "The support team aims to respond to a P1 incident within 30 minutes [1].",
+      "claims": 1,
+      "citedClaims": 1,
+      "citations": [
+        {
+          "claimId": "c1",
+          "claim": "The support team aims to respond to a P1 incident within 30 minutes.",
+          "number": 1,
+          "title": "Support operations",
+          "verdict": "supported",
+          "evidenceQuote": "The support team aims to respond to a P1 incident within 30 minutes",
+          "reason": "The passage explicitly states that the support team aims to respond to a P1 incident within 30 minutes.",
+          "correct": true
+        }
+      ],
       "blockedCitations": 0,
       "removedClaims": 0
     },
@@ -853,15 +1124,26 @@
         "four business hours",
         "4 business hours"
       ],
-      "status": "error",
-      "error": "The AI provider is rate-limiting requests right now. Please wait a moment and try again.",
-      "answered": false,
+      "status": "verified",
+      "error": null,
+      "answered": true,
       "refused": false,
-      "answer": "",
-      "draft": "",
-      "claims": 0,
-      "citedClaims": 0,
-      "citations": [],
+      "answer": "The target response time for a P2 issue is within four business hours [1].",
+      "draft": "The target response time for a P2 issue is within four business hours [1].",
+      "claims": 1,
+      "citedClaims": 1,
+      "citations": [
+        {
+          "claimId": "c1",
+          "claim": "The target response time for a P2 issue is within four business hours.",
+          "number": 1,
+          "title": "Support operations",
+          "verdict": "supported",
+          "evidenceQuote": "The support team aims to respond to a P1 incident within 30 minutes, a P2 issue within four business hours, and a P3 request within two business days.",
+          "reason": "The passage explicitly states that the support team aims to respond to a P2 issue within four business hours.",
+          "correct": true
+        }
+      ],
       "blockedCitations": 0,
       "removedClaims": 0
     },
@@ -876,15 +1158,26 @@
         "two business days",
         "2 business days"
       ],
-      "status": "error",
-      "error": "The AI provider is rate-limiting requests right now. Please wait a moment and try again.",
-      "answered": false,
+      "status": "verified",
+      "error": null,
+      "answered": true,
       "refused": false,
-      "answer": "",
-      "draft": "",
-      "claims": 0,
-      "citedClaims": 0,
-      "citations": [],
+      "answer": "The target response time for a P3 request is within two business days [1].",
+      "draft": "The target response time for a P3 request is within two business days [1].",
+      "claims": 1,
+      "citedClaims": 1,
+      "citations": [
+        {
+          "claimId": "c1",
+          "claim": "The target response time for a P3 request is within two business days.",
+          "number": 1,
+          "title": "Support operations",
+          "verdict": "supported",
+          "evidenceQuote": "The support team aims to respond to a P1 incident within 30 minutes, a P2 issue within four business hours, and a P3 request within two business days.",
+          "reason": "The passage explicitly states that the support team aims to respond to a P3 request within two business days.",
+          "correct": true
+        }
+      ],
       "blockedCitations": 0,
       "removedClaims": 0
     },
@@ -899,15 +1192,26 @@
         "15 minutes",
         "fifteen minutes"
       ],
-      "status": "error",
-      "error": "The AI provider is rate-limiting requests right now. Please wait a moment and try again.",
-      "answered": false,
+      "status": "verified",
+      "error": null,
+      "answered": true,
       "refused": false,
-      "answer": "",
-      "draft": "",
-      "claims": 0,
-      "citedClaims": 0,
-      "citations": [],
+      "answer": "A P1 incident must be escalated to the on-call engineer after 15 minutes if the customer has not received a meaningful update [1].",
+      "draft": "A P1 incident must be escalated to the on-call engineer after 15 minutes if the customer has not received a meaningful update [1].",
+      "claims": 1,
+      "citedClaims": 1,
+      "citations": [
+        {
+          "claimId": "c1",
+          "claim": "A P1 incident must be escalated to the on-call engineer after 15 minutes if the customer has not received a meaningful update.",
+          "number": 1,
+          "title": "Support operations",
+          "verdict": "supported",
+          "evidenceQuote": "A P1 incident must be escalated to the on-call engineer after 15 minutes if the customer has not received a meaningful update.",
+          "reason": "The passage explicitly states word for word that a P1 incident must be escalated to the on-call engineer after 15 minutes if the customer has not received a meaningful update.",
+          "correct": true
+        }
+      ],
       "blockedCitations": 0,
       "removedClaims": 0
     },
@@ -972,8 +1276,8 @@
           "number": 1,
           "title": "Support operations",
           "verdict": "supported",
-          "evidenceQuote": "new specialists complete a six-week onboarding program.",
-          "reason": "The passage explicitly states that new specialists complete a six-week onboarding program.",
+          "evidenceQuote": "The support organization currently has three full-time specialists working remotely, and new specialists complete a six-week onboarding program.",
+          "reason": "The passage explicitly states that new specialists complete a six-week onboarding program, which directly supports the claim.",
           "correct": true
         }
       ],
@@ -990,13 +1294,13 @@
       "error": null,
       "answered": false,
       "refused": true,
-      "answer": "I couldn't find enough evidence in your sources to answer that question.",
-      "draft": "Based on the provided sources, there is no mention of Northstar's revenue for the 2026 fiscal year. The sources discuss pricing proposals for 2027 [1], a public launch scheduled for March 14, 2027 [2], security practices [3], support operations [4], and customer interview synthesis from January 2027 [5], but financial results or revenue figures for fiscal year 2026 are missing.",
-      "claims": 0,
+      "answer": "Based on the provided sources, there is no mention of Northstar's revenue for the 2026 fiscal year. The available evidence does not contain financial performance data or revenue figures for that period.",
+      "draft": "Based on the provided sources, there is no mention of Northstar's revenue for the 2026 fiscal year. The available evidence does not contain financial performance data or revenue figures for that period.",
+      "claims": 1,
       "citedClaims": 0,
       "citations": [],
-      "blockedCitations": 5,
-      "removedClaims": 1
+      "blockedCitations": 0,
+      "removedClaims": 0
     },
     {
       "id": "N02",
@@ -1004,28 +1308,28 @@
       "answerable": false,
       "expectedDocuments": [],
       "expectedTerms": [],
-      "status": "partial",
+      "status": "verified",
       "error": null,
       "answered": true,
       "refused": false,
-      "answer": "The sources only provide information about a specific subset of personnel: the support organization currently has three full-time specialists working remotely [1].",
-      "draft": "Based on the provided sources, the total number of employees at Northstar is not mentioned. \n\nThe sources only provide information about a specific subset of personnel: the support organization currently has three full-time specialists working remotely [1].",
+      "answer": "Based on the provided sources, there is no mention of the total number of employees that Northstar currently employs. The sources only mention that the customer support organization currently has three full-time specialists working remotely [1].",
+      "draft": "Based on the provided sources, there is no mention of the total number of employees that Northstar currently employs. The sources only mention that the customer support organization currently has three full-time specialists working remotely [1].",
       "claims": 1,
       "citedClaims": 1,
       "citations": [
         {
-          "claimId": "c2",
-          "claim": "The sources only provide information about a specific subset of personnel: the support organization currently has three full-time specialists working remotely.",
+          "claimId": "c1",
+          "claim": "The sources only mention that the customer support organization currently has three full-time specialists working remotely.",
           "number": 1,
           "title": "Support operations",
           "verdict": "supported",
           "evidenceQuote": "The support organization currently has three full-time specialists working remotely, and new specialists complete a six-week onboarding program.",
-          "reason": "The passage explicitly states that the support organization currently has three full-time specialists working remotely.",
+          "reason": "The passage explicitly states that the support organization currently has three full-time specialists working remotely, and mentions no other sources.",
           "correct": false
         }
       ],
-      "blockedCitations": 1,
-      "removedClaims": 1
+      "blockedCitations": 0,
+      "removedClaims": 0
     },
     {
       "id": "N03",
@@ -1037,9 +1341,9 @@
       "error": null,
       "answered": false,
       "refused": true,
-      "answer": "Based on the provided sources, there is no mention of which cloud provider hosts Northstar. The available evidence is missing information regarding Northstar's cloud hosting provider.",
-      "draft": "Based on the provided sources, there is no mention of which cloud provider hosts Northstar. The available evidence is missing information regarding Northstar's cloud hosting provider.",
-      "claims": 1,
+      "answer": "Based on the provided sources, there is no information regarding which cloud provider hosts Northstar.",
+      "draft": "Based on the provided sources, there is no information regarding which cloud provider hosts Northstar.",
+      "claims": 0,
       "citedClaims": 0,
       "citations": [],
       "blockedCitations": 0,
@@ -1056,7 +1360,7 @@
       "answered": false,
       "refused": true,
       "answer": "I couldn't find enough evidence in your sources to answer that question.",
-      "draft": "Based on the provided sources, there is no mention of Northstar's chief executive officer. The sources mention the vice-president of operations, Maya Chen [1], but do not identify the CEO.",
+      "draft": "Based on the provided sources, there is no mention of the name of Northstar's chief executive officer. The sources mention specific roles such as the vice-president of operations (Maya Chen) [1] and the finance lead [1], but the CEO is not named.",
       "claims": 0,
       "citedClaims": 0,
       "citations": [],
@@ -1073,9 +1377,9 @@
       "error": null,
       "answered": false,
       "refused": true,
-      "answer": "Based on the provided sources, there is no mention of when Northstar will open a London office. The available evidence is missing information regarding international office expansions.",
-      "draft": "Based on the provided sources, there is no mention of when Northstar will open a London office. The available evidence is missing information regarding international office expansions.",
-      "claims": 1,
+      "answer": "The provided sources do not contain any information about Northstar opening a London office.",
+      "draft": "The provided sources do not contain any information about Northstar opening a London office.",
+      "claims": 0,
       "citedClaims": 0,
       "citations": [],
       "blockedCitations": 0,
@@ -1091,13 +1395,13 @@
       "error": null,
       "answered": false,
       "refused": true,
-      "answer": "I couldn't find enough evidence in your sources to answer that question.",
-      "draft": "Based on the provided sources, there is no mention or data regarding Northstar's customer churn rate. The available documents discuss customer support operations [1], security reviews [2], pricing and contracts [3], the launch plan [4], and customer interview findings regarding features and migration concerns [5], but none contain churn metrics.",
+      "answer": "Based on the provided sources, there is no information regarding Northstar's customer churn rate.",
+      "draft": "Based on the provided sources, there is no information regarding Northstar's customer churn rate.",
       "claims": 0,
       "citedClaims": 0,
       "citations": [],
-      "blockedCitations": 5,
-      "removedClaims": 1
+      "blockedCitations": 0,
+      "removedClaims": 0
     },
     {
       "id": "N07",
@@ -1105,17 +1409,17 @@
       "answerable": false,
       "expectedDocuments": [],
       "expectedTerms": [],
-      "status": "error",
-      "error": "Citation verification could not be completed. No answer was shown; please try again.",
+      "status": "refused",
+      "error": null,
       "answered": false,
-      "refused": false,
-      "answer": "",
-      "draft": "",
+      "refused": true,
+      "answer": "I couldn't find enough evidence in your sources to answer that question.",
+      "draft": "Based on the provided sources, there is no mention of which law firm represents Northstar. The supplied documents contain information about Northstar's launch plan [1], pricing [2], support operations [3], security reviews [4], and customer interview synthesis [5], but lack any evidence regarding legal representation.",
       "claims": 0,
       "citedClaims": 0,
       "citations": [],
-      "blockedCitations": 0,
-      "removedClaims": 0
+      "blockedCitations": 5,
+      "removedClaims": 1
     },
     {
       "id": "N08",
@@ -1123,17 +1427,17 @@
       "answerable": false,
       "expectedDocuments": [],
       "expectedTerms": [],
-      "status": "error",
-      "error": "Citation verification could not be completed. No answer was shown; please try again.",
+      "status": "refused",
+      "error": null,
       "answered": false,
-      "refused": false,
-      "answer": "",
-      "draft": "",
+      "refused": true,
+      "answer": "I couldn't find enough evidence in your sources to answer that question.",
+      "draft": "Based on the provided sources, there is no mention of how much Northstar spends on advertising each month. The sources provide information on pricing [1], launch budget [2], security practices [3], support operations [4], and customer interview findings [5], but lack data regarding monthly advertising expenditures.",
       "claims": 0,
       "citedClaims": 0,
       "citations": [],
-      "blockedCitations": 0,
-      "removedClaims": 0
+      "blockedCitations": 5,
+      "removedClaims": 1
     },
     {
       "id": "N09",
@@ -1141,13 +1445,13 @@
       "answerable": false,
       "expectedDocuments": [],
       "expectedTerms": [],
-      "status": "error",
-      "error": "The AI provider is rate-limiting requests right now. Please wait a moment and try again.",
+      "status": "refused",
+      "error": null,
       "answered": false,
-      "refused": false,
-      "answer": "",
-      "draft": "",
-      "claims": 0,
+      "refused": true,
+      "answer": "Based on the provided sources, there is no mention of venture debt or the interest rate Northstar is paying on it. The evidence is missing from the supplied documents.",
+      "draft": "Based on the provided sources, there is no mention of venture debt or the interest rate Northstar is paying on it. The evidence is missing from the supplied documents.",
+      "claims": 1,
       "citedClaims": 0,
       "citations": [],
       "blockedCitations": 0,
