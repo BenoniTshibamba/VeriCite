@@ -1,0 +1,16 @@
+services:
+  vericite:
+    build: .
+    ports:
+      - "8787:8787"
+    env_file: .env
+    environment:
+      PORT: 8787
+      NODE_ENV: production
+      VERICITE_DB: /app/data/vericite.db
+      COOKIE_SECURE: "false" # set true behind HTTPS
+    volumes:
+      - vericite_data:/app/data
+    restart: unless-stopped
+volumes:
+  vericite_data:

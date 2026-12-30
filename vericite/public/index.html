@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#102723">
+  <meta name="description" content="VeriCite is a source-grounded AI research workspace. Ask your documents, get cited answers, keep every claim traceable.">
+  <title>VeriCite — Answers your sources can defend</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<svg class="svg-defs" aria-hidden="true"><defs>
+  <symbol id="i-research" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v15H6.5A2.5 2.5 0 0 0 4 20.5v-15Z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H19v3H6.5A2.5 2.5 0 0 1 4 20.5Z"/><path d="M8 7h7M8 11h5"/></symbol>
+  <symbol id="i-library" viewBox="0 0 24 24"><path d="M4 4h5v16H4zM10.5 4h4v16h-4zM16.8 4.6l3.1-.8 3.6 15.5-3.1.8z"/></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M11 12l8-8M16 7l2 2M14 9l2 2"/></symbol>
+  <symbol id="i-usage" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M4 16v4h16v-4"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.5.5l2-2a5 5 0 0 0-7-7l-1.1 1.1M14 11a5 5 0 0 0-7.5-.5l-2 2a5 5 0 0 0 7 7l1.1-1.1"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M7 7l1 13h8l1-13M10 11v5M14 11v5"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-logout" viewBox="0 0 24 24"><path d="M10 4H5v16h5M14 8l4 4-4 4M18 12H9"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2L12 2Z"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5H5V6h5"/></symbol>
+</defs></svg>
+
+<div id="toast-root" class="toast-root" aria-live="polite"></div>
+
+<!-- PUBLIC / AUTH -->
+<section id="auth-view" class="auth-shell">
+  <div class="auth-story">
+    <header class="brand brand-light">
+      <span class="brand-mark">V<span class="brand-dot"></span></span>
+      <span class="brand-word">VeriCite</span>
+    </header>
+    <div class="story-copy">
+      <p class="eyebrow"><span class="eyebrow-line"></span> Source-grounded AI research</p>
+      <h1>Answers your<br><em>sources can defend.</em></h1>
+      <p class="story-lede">Upload the documents that matter. Ask in plain language. Get clear, streamed answers with every claim tied back to the exact passage.</p>
+      <div class="story-points">
+        <div class="story-point"><span class="point-icon"><svg><use href="#i-check"/></svg></span><div><strong>No orphan claims</strong><small>Inline citations connect every answer to your evidence.</small></div></div>
+        <div class="story-point"><span class="point-icon"><svg><use href="#i-lock"/></svg></span><div><strong>Your workspace stays yours</strong><small>Private accounts, hashed passwords and revocable API keys.</small></div></div>
+        <div class="story-point"><span class="point-icon"><svg><use href="#i-usage"/></svg></span><div><strong>Built for real work</strong><small>Document library, saved research threads and transparent usage.</small></div></div>
+      </div>
+    </div>
+    <div class="story-proof" aria-hidden="true">
+      <div class="proof-top"><span class="proof-tag">LIVE RESEARCH</span><span class="proof-dots"><i></i><i></i><i></i></span></div>
+      <p class="proof-question">What are the three biggest risks to the launch?</p>
+      <div class="proof-answer">
+        <span class="skeleton w95"></span><span class="skeleton w88"></span><span class="skeleton w62"></span>
+        <div class="proof-cites"><span class="cite-chip">1 <small>Risk register</small></span><span class="cite-chip">2 <small>Supplier memo</small></span></div>
+      </div>
+      <div class="proof-glow"></div>
+    </div>
+    <footer class="auth-credit">Build with love and caffeine by BB24</footer>
+  </div>
+
+  <div class="auth-panel">
+    <div class="auth-card">
+      <div class="auth-mobile-brand brand"><span class="brand-mark">V<span class="brand-dot"></span></span><span class="brand-word">VeriCite</span></div>
+      <p class="eyebrow eyebrow-dark">Workspace access</p>
+      <h2 id="auth-title">Welcome back.</h2>
+      <p id="auth-subtitle" class="auth-subtitle">Sign in to open your research workspace.</p>
+      <div class="auth-tabs" role="tablist" aria-label="Account access">
+        <button class="auth-tab is-active" id="tab-login" type="button" role="tab" aria-selected="true">Sign in</button>
+        <button class="auth-tab" id="tab-register" type="button" role="tab" aria-selected="false">Create account</button>
+      </div>
+      <div id="auth-alert" class="alert hidden" role="alert"></div>
+      <form id="login-form" class="auth-form" autocomplete="on">
+        <label for="login-email">Work email</label>
+        <input id="login-email" name="email" type="email" autocomplete="email" placeholder="you@company.com" required>
+        <label for="login-password">Password</label>
+        <input id="login-password" name="password" type="password" autocomplete="current-password" placeholder="Your password" required>
+        <button class="btn btn-primary btn-wide" type="submit"><span>Sign in to workspace</span><svg><use href="#i-arrow"/></svg></button>
+      </form>
+      <form id="register-form" class="auth-form hidden" autocomplete="on">
+        <label for="register-name">Full name</label>
+        <input id="register-name" name="name" type="text" autocomplete="name" placeholder="Alex Morgan" maxlength="80" required>
+        <label for="register-email">Work email</label>
+        <input id="register-email" name="email" type="email" autocomplete="email" placeholder="you@company.com" required>
+        <label for="register-password">Password</label>
+        <input id="register-password" name="password" type="password" autocomplete="new-password" placeholder="At least 8 characters" minlength="8" required>
+        <label for="register-workspace">Workspace name <small>(optional)</small></label>
+        <input id="register-workspace" name="workspaceName" type="text" placeholder="e.g. Strategy team" maxlength="80">
+        <button class="btn btn-primary btn-wide" type="submit"><span>Create my workspace</span><svg><use href="#i-arrow"/></svg></button>
+      </form>
+      <p class="auth-legal">By continuing you agree to use the workspace lawfully and keep your account credentials private.</p>
+    </div>
+    <footer class="auth-credit auth-credit-mobile">Build with love and caffeine by BB24</footer>
+  </div>
+</section>
+
+<!-- APPLICATION -->
+<div id="app-view" class="app-shell hidden">
+  <div id="sidebar-scrim" class="sidebar-scrim"></div>
+  <aside id="sidebar" class="sidebar">
+    <div class="sidebar-head">
+      <a class="brand brand-light brand-link" href="#" id="brand-home" aria-label="VeriCite research"><span class="brand-mark">V<span class="brand-dot"></span></span><span class="brand-word">VeriCite</span></a>
+      <button id="sidebar-close" class="icon-btn sidebar-close" type="button" aria-label="Close navigation"><svg><use href="#i-close"/></svg></button>
+    </div>
+    <button id="new-research" class="btn btn-lime sidebar-new" type="button"><svg><use href="#i-plus"/></svg><span>New research</span></button>
+    <nav class="side-nav" aria-label="Workspace">
+      <p class="nav-label">Workspace</p>
+      <button class="nav-item is-active" data-view="research" type="button"><svg><use href="#i-research"/></svg><span>Research</span></button>
+      <button class="nav-item" data-view="library" type="button"><svg><use href="#i-library"/></svg><span>Sources</span><span id="nav-doc-count" class="nav-count">0</span></button>
+      <button class="nav-item" data-view="keys" type="button"><svg><use href="#i-key"/></svg><span>API keys</span></button>
+      <button class="nav-item" data-view="usage" type="button"><svg><use href="#i-usage"/></svg><span>Usage</span></button>
+    </nav>
+    <div class="recent-nav"><p class="nav-label">Recent research</p><div id="recent-threads" class="recent-threads"></div></div>
+    <div class="sidebar-spacer"></div>
+    <div class="plan-mini" id="plan-mini">
+      <div class="plan-mini-top"><span id="mini-plan-name">Free workspace</span><span id="mini-usage">0 / 30</span></div>
+      <div class="progress progress-dark"><span id="mini-progress" style="width:0%"></span></div>
+      <small>Research questions this month</small>
+    </div>
+    <div class="sidebar-user">
+      <div class="avatar" id="user-avatar">B</div>
+      <div class="user-meta"><strong id="user-name">—</strong><small id="user-email">—</small></div>
+      <button id="logout-btn" class="icon-btn icon-btn-dark" type="button" aria-label="Sign out" title="Sign out"><svg><use href="#i-logout"/></svg></button>
+    </div>
+    <footer class="sidebar-credit">Build with love and caffeine by BB24</footer>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <button id="menu-btn" class="icon-btn mobile-only" type="button" aria-label="Open navigation"><svg><use href="#i-menu"/></svg></button>
+      <div class="crumbs"><span id="workspace-name">Workspace</span><span class="crumb-slash">/</span><strong id="page-title">Research</strong></div>
+      <div class="topbar-right">
+        <span id="ai-pill" class="status-pill"><i></i><span>AI status</span></span>
+        <span id="top-usage" class="top-usage">0 / 30 questions</span>
+      </div>
+    </header>
+
+    <!-- RESEARCH -->
+    <section id="view-research" class="view research-view is-active">
+      <div class="research-layout">
+        <div class="conversation">
+          <div id="messages" class="messages" aria-live="polite"></div>
+          <div class="composer-wrap">
+            <form id="composer" class="composer">
+              <textarea id="question-input" rows="1" maxlength="2000" placeholder="Ask a question about your sources…" aria-label="Ask a research question"></textarea>
+              <div class="composer-bottom">
+                <button type="button" class="composer-source-btn" id="composer-add-source"><svg><use href="#i-plus"/></svg><span>Add source</span></button>
+                <span class="composer-hint">Enter to send · Shift + Enter for a new line</span>
+                <button id="send-btn" class="send-btn" type="submit" aria-label="Send question"><svg><use href="#i-arrow"/></svg></button>
+              </div>
+            </form>
+            <p class="composer-note"><svg><use href="#i-spark"/></svg> VeriCite answers only from the sources in this workspace. Check citations before making decisions.</p>
+          </div>
+        </div>
+        <aside class="evidence-panel" id="evidence-panel">
+          <div class="evidence-head"><div><p class="eyebrow eyebrow-dark">Evidence map</p><h3>Sources</h3></div><span id="evidence-count" class="evidence-count">0</span></div>
+          <div id="sources-list" class="sources-list"><div class="evidence-empty"><span class="evidence-empty-icon"><svg><use href="#i-link"/></svg></span><p>Citations from your answer will appear here.</p><small>Click a passage to see where it came from.</small></div></div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- LIBRARY -->
+    <section id="view-library" class="view library-view hidden">
+      <div class="page-heading"><div><p class="eyebrow eyebrow-dark">Knowledge base</p><h1>Your sources</h1><p>Give VeriCite something worth reading. Text, Markdown, CSV and web pages are supported.</p></div><button class="btn btn-primary" id="open-source-dialog" type="button"><svg><use href="#i-plus"/></svg><span>Add source</span></button></div>
+      <div class="dropzone" id="dropzone"><div class="drop-icon"><svg><use href="#i-upload"/></svg></div><div><strong>Drop a text file here</strong><span>or choose .txt, .md, .csv files up to your plan limit.</span></div><button type="button" class="btn btn-outline" id="browse-files">Browse files</button><input id="file-input" type="file" accept=".txt,.md,.markdown,.csv,text/plain,text/markdown,text/csv" multiple hidden></div>
+      <div class="section-head"><h2>Library</h2><span id="documents-summary" class="muted">Loading…</span></div>
+      <div id="documents-list" class="documents-list"></div>
+    </section>
+
+    <!-- API KEYS -->
+    <section id="view-keys" class="view keys-view hidden">
+      <div class="page-heading"><div><p class="eyebrow eyebrow-dark">Developer access</p><h1>API keys</h1><p>Bring VeriCite into your own tools. A key can ask questions against this workspace through the REST API.</p></div></div>
+      <div class="info-strip"><code>POST /api/v1/research</code><span>Authorization: Bearer vc_live_…</span></div>
+      <div class="two-col keys-grid">
+        <div class="panel"><h2>Create a secret key</h2><p class="panel-sub">Keys are shown once and stored only as a SHA-256 hash.</p><form id="key-form" class="inline-form"><input id="key-name" type="text" maxlength="80" placeholder="e.g. Research automation" required><button class="btn btn-primary" type="submit">Generate key</button></form><div id="new-key-box" class="new-key-box hidden"><div class="new-key-head"><strong>Your new API key</strong><span>Copy it now — it will not be shown again.</span></div><div class="secret-row"><code id="new-key-secret"></code><button id="copy-key-btn" class="btn btn-outline btn-small" type="button">Copy</button></div></div></div>
+        <div class="panel"><h2>Quick start</h2><p class="panel-sub">Ask a grounded question from your backend.</p><pre class="code-block"><code>curl -X POST /api/v1/research \
+  -H "Authorization: Bearer vc_live_…" \
+  -H "Content-Type: application/json" \
+  -d '{"question":"What changed this quarter?"}'</code></pre></div>
+      </div>
+      <div class="section-head"><h2>Active keys</h2><span id="keys-summary" class="muted"></span></div><div id="keys-list" class="keys-list"></div>
+    </section>
+
+    <!-- USAGE -->
+    <section id="view-usage" class="view usage-view hidden">
+      <div class="page-heading"><div><p class="eyebrow eyebrow-dark">Account & limits</p><h1>Usage</h1><p>Clear numbers for your workspace. No surprise overages: VeriCite stops when the allowance is reached.</p></div></div>
+      <div class="usage-hero panel"><div><span class="plan-kicker" id="usage-plan-kicker">FREE WORKSPACE</span><div class="usage-big"><strong id="usage-big-used">0</strong><span id="usage-big-limit">/ 30 questions</span></div><p id="usage-reset">Resets at the start of next month.</p></div><div class="ring-wrap"><svg class="usage-ring" viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" class="ring-track"/><circle cx="60" cy="60" r="50" class="ring-value" id="usage-ring-value"/></svg><span id="usage-ring-label">0%</span></div></div>
+      <div class="usage-cards"><div class="panel usage-card"><div class="usage-card-icon"><svg><use href="#i-research"/></svg></div><p>Research questions</p><strong id="stat-questions">0 / 30</strong><div class="progress"><span id="stat-questions-bar" style="width:0%"></span></div><small>Questions answered from your sources this month.</small></div><div class="panel usage-card"><div class="usage-card-icon"><svg><use href="#i-library"/></svg></div><p>Indexed sources</p><strong id="stat-docs">0 / 20</strong><div class="progress"><span id="stat-docs-bar" style="width:0%"></span></div><small>One source can contain multiple indexed passages.</small></div><div class="panel usage-card"><div class="usage-card-icon"><svg><use href="#i-key"/></svg></div><p>Active API keys</p><strong id="stat-keys">0 / 2</strong><div class="progress"><span id="stat-keys-bar" style="width:0%"></span></div><small>Revoke a key at any time from the API keys page.</small></div></div>
+      <div class="panel model-panel"><div><h2>AI engine</h2><p id="model-info" class="panel-sub">Checking configuration…</p></div><span id="model-badge" class="status-pill">—</span></div>
+    </section>
+
+    <footer class="app-credit">Build with love and caffeine by BB24</footer>
+  </main>
+</div>
+
+<!-- SOURCE DIALOG -->
+<dialog id="source-dialog" class="dialog">
+  <div class="dialog-head"><div><p class="eyebrow eyebrow-dark">Add knowledge</p><h2>New source</h2></div><button type="button" class="icon-btn" id="close-source-dialog" aria-label="Close"><svg><use href="#i-close"/></svg></button></div>
+  <div class="dialog-tabs"><button type="button" class="dialog-tab is-active" data-source-tab="text">Paste text</button><button type="button" class="dialog-tab" data-source-tab="url">Web page</button><button type="button" class="dialog-tab" data-source-tab="file">Upload file</button></div>
+  <form id="text-source-form" class="dialog-form">
+    <label for="source-title">Source title</label><input id="source-title" type="text" maxlength="180" placeholder="e.g. Q4 strategy memo" required>
+    <label for="source-content">Content</label><textarea id="source-content" rows="10" placeholder="Paste the text you want VeriCite to research…" required></textarea>
+    <div class="dialog-actions"><span class="muted" id="source-char-count">0 characters</span><button class="btn btn-primary" type="submit">Add to library</button></div>
+  </form>
+  <form id="url-source-form" class="dialog-form hidden">
+    <label for="source-url">Page URL</label><input id="source-url" type="url" placeholder="https://example.com/report" required><label for="source-url-title">Title <small>(optional)</small></label><input id="source-url-title" type="text" maxlength="180" placeholder="Leave empty to use the page title">
+    <p class="form-note">VeriCite fetches readable text from public pages. Private network addresses are blocked.</p>
+    <div class="dialog-actions"><span></span><button class="btn btn-primary" type="submit">Fetch and index</button></div>
+  </form>
+  <div id="file-source-panel" class="dialog-form hidden"><div class="dialog-drop" id="dialog-drop"><span class="drop-icon"><svg><use href="#i-upload"/></svg></span><strong>Choose a text-based file</strong><span>.txt, .md or .csv · UTF-8 recommended</span><button type="button" class="btn btn-outline" id="dialog-browse">Choose file</button></div><p class="form-note">Files are read in your browser and sent directly to your private workspace.</p></div>
+</dialog>
+
+<script src="/app.js" defer></script>
+</body>
+</html>
