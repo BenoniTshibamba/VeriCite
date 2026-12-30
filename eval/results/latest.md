@@ -6,12 +6,12 @@
 
 | Metric | Score | Gate |
 | --- | ---: | ---: |
-| Citation precision | 88.1% (37/42) | >= 95.0% |
-| Citation recall | 95.5% (42/44 claims cited) | >= 100.0% |
+| Citation precision | 92.5% (37/40) | >= 95.0% |
+| Citation recall | 97.6% (40/41 claims cited) | >= 100.0% |
 | Refusal accuracy | 90.0% (9/10) | >= 90.0% |
 | Answer rate | 100.0% (35/35) | >= 80.0% |
 
-Blocked unsupported citations: **11**. Claims removed before display: **3**. Pipeline errors: **0**.
+Blocked unsupported citations: **0**. Claims removed before display: **0**. Pipeline errors: **0**.
 
 ## Per-question results
 
@@ -34,7 +34,7 @@ Blocked unsupported citations: **11**. Claims removed before display: **3**. Pip
 | C01 | answerable | verified | 1 | 1 |
 | C02 | answerable | verified | 1 | 1 |
 | C03 | answerable | verified | 3 | 3 |
-| C04 | answerable | verified | 1 | 3 |
+| C04 | answerable | verified | 1 | 1 |
 | C05 | answerable | verified | 1 | 1 |
 | C06 | answerable | verified | 1 | 1 |
 | C07 | answerable | verified | 1 | 1 |

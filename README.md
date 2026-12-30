@@ -58,6 +58,7 @@ The live answer path requires `GEMINI_API_KEY`. Without it, accounts and documen
 | `PORT` | `8787` | HTTP port |
 | `VERICITE_DB` | `./data/vericite.db` | SQLite database path |
 | `COOKIE_SECURE` | `false` | Set `true` when served over HTTPS |
+| `EVAL_DELAY_MS` | `3000` | Delay between cases in `npm run eval` to stay within Gemini rate limits |
 
 ### Docker
 

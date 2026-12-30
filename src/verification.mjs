@@ -116,7 +116,7 @@ export function validateCheckerResults(claims, rawResults, chunks) {
         const passage = normalizeForQuote(chunk.content);
         const claimNumbers = (claim.text.match(/\d[\d,.]*/g) || []).map(n => n.replace(/,/g, ''));
         const quoteNumbers = quote.replace(/,/g, '');
-        const numbersOk = !claimNumbers.length || claimNumbers.some(n => quoteNumbers.includes(n.replace(/\.$/, '')));
+        const numbersOk = claimNumbers.every(n => quoteNumbers.includes(n.replace(/\.$/, '')));
         if (quote.length >= 20 && passage.includes(quote) && (verdict !== 'supported' || numbersOk)) quoteVerified = true;
         else { verdict = 'unsupported'; reason = 'evidence_quote_not_in_cited_passage'; evidenceQuote = ''; }
       }

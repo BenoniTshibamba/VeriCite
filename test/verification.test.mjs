@@ -120,3 +120,10 @@ test('unverified table and code content is stripped', async () => {
   const out = await verifyDraft(draft, { chunks, verifyClaims: verify });
   assert.doesNotMatch(out.answer, /999|secret claim/);
 });
+
+test('a quote missing one of several claimed numbers does not pass', async () => {
+  const draft = 'The approved budget is CAD 120,000 for 2027 [1].';
+  const verify = async ({ claims }) => claims.flatMap(c => c.citations.map(number => ({ id: c.id + ':' + number, verdict: 'supported', evidenceQuote: 'The approved budget is CAD 120,000.' })));
+  const out = await verifyDraft(draft, { chunks, verifyClaims: verify });
+  assert.equal(out.answer, REFUSAL_MESSAGE);
+});

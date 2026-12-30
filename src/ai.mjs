@@ -14,11 +14,11 @@ function providerError(status, detail) {
 
 
 const sleep = (ms) => new Promise(r => setTimeout(r, ms));
-async function fetchWithRetry(url, options) {
+async function fetchWithRetry(url, options, timeoutMs = 60000) {
   let lastError;
   for (let attempt = 0; attempt < 5; attempt++) {
     try {
-      const response = await fetch(url, options);
+      const response = await fetch(url, { ...options, signal: AbortSignal.timeout(timeoutMs) });
       if ((response.status === 429 || response.status === 503) && attempt < 4) {
         await response.text().catch(() => '');
         await sleep([5000, 15000, 30000, 60000][attempt]);
@@ -45,9 +45,9 @@ export async function embedText(text, taskType = 'RETRIEVAL_DOCUMENT') {
   let response;
   try {
     response = await fetchWithRetry(url, {
-      method: 'POST', signal: AbortSignal.timeout(20000), headers: { 'content-type': 'application/json' },
+      method: 'POST', headers: { 'content-type': 'application/json' },
       body: JSON.stringify({ model: `models/${model}`, content: { parts: [{ text: String(text).slice(0, 30000) }] }, taskType }),
-    });
+    }, 20000);
   } catch (error) { throw providerError(503, error.message); }
   if (!response.ok) { const t = await response.text().catch(() => ''); throw providerError(response.status, t.slice(0, 500)); }
   const data = await response.json();
@@ -79,9 +79,9 @@ export async function* streamAnswer({ question, chunks, history = [] }) {
   let response;
   try {
     response = await fetchWithRetry(url, {
-      method: 'POST', signal: AbortSignal.timeout(120000), headers: { 'content-type': 'application/json' },
+      method: 'POST', headers: { 'content-type': 'application/json' },
       body: JSON.stringify({ systemInstruction: { parts: [{ text: systemInstruction }] }, contents, generationConfig: { temperature: 0.2, maxOutputTokens: 1200 } }),
-    });
+    }, 120000);
   } catch (error) { throw providerError(503, error.message); }
   if (!response.ok || !response.body) { const detail = await response.text().catch(() => ''); throw providerError(response.status, detail.slice(0, 500)); }
   const reader = response.body.getReader();
@@ -140,13 +140,13 @@ export async function verifyClaims({ claims = [], chunks = [] } = {}) {
   let response;
   try {
     response = await fetchWithRetry(url, {
-      method: 'POST', signal: AbortSignal.timeout(60000), headers: { 'content-type': 'application/json' },
+      method: 'POST', headers: { 'content-type': 'application/json' },
       body: JSON.stringify({
         systemInstruction: { parts: [{ text: systemInstruction }] },
         contents: [{ role: 'user', parts: [{ text: JSON.stringify({ items: pairs }) }] }],
         generationConfig: { temperature: 0, maxOutputTokens: 2400, responseMimeType: 'application/json' },
       }),
-    });
+    }, 60000);
   } catch (error) { throw providerError(503, error.message); }
   if (!response.ok) { const detail = await response.text().catch(() => ''); throw providerError(response.status, detail.slice(0, 500)); }
   const data = await response.json().catch(() => null);

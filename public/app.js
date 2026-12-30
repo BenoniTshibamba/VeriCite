@@ -92,7 +92,7 @@
     if (!v) return '';
     const supported = (v.citations || []).filter(c => c.verdict === 'supported').length;
     const claimWord = n => n === 1 ? 'claim' : 'claims';
-    if (v.status === 'refused') { const reasons = (v.removed || []).map(r => esc(r.claim) + ' (' + esc(r.reason || 'unsupported') + ')').join('; '); return '<div class="verification-bar is-refused"><span class="verification-dot"></span><strong>Not shown as fact</strong><span>No claim passed the citation check' + (v.removedClaims ? ' · ' + v.removedClaims + ' draft ' + claimWord(v.removedClaims) + ' blocked' : '') + (reasons ? ' — ' + reasons : '') + '.</span></div>'; }
+    if (v.status === 'refused') { const reasons = [...new Set((v.removed || []).map(r => String(r.reason || 'unsupported').replace(/_/g, ' ')))].join('; '); return '<div class="verification-bar is-refused"><span class="verification-dot"></span><strong>Not shown as fact</strong><span>No claim passed the citation check' + (v.removedClaims ? ' · ' + v.removedClaims + ' draft ' + claimWord(v.removedClaims) + ' blocked' : '') + (reasons ? ' — ' + reasons : '') + '.</span></div>'; }
     if (v.status === 'partial') return '<div class="verification-bar is-partial"><span class="verification-dot"></span><strong>Citations checked</strong><span>' + v.keptClaims + ' ' + claimWord(v.keptClaims) + ' verified · ' + v.removedClaims + ' ' + claimWord(v.removedClaims) + ' removed before display.</span></div>';
     return '<div class="verification-bar is-verified"><span class="verification-dot"></span><strong>Citations verified</strong><span>' + v.keptClaims + ' ' + claimWord(v.keptClaims) + ' checked against ' + supported + ' cited passage' + (supported === 1 ? '' : 's') + ' before display.</span></div>';
   }
